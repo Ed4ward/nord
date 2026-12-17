@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORD · LUT 回归评测</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 system-ui,sans-serif;color:#252a29;background:#f6f5f1;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:30px 20px}header,nav{display:flex;gap:8px;justify-content:space-between;align-items:center}header{border-bottom:1px solid #ddd;padding-bottom:16px}strong{letter-spacing:3px}strong:before{content:'● ';color:#dc571f}
+h1{font-size:clamp(24px,4vw,34px);margin:22px 0 2px}h2{font-size:18px;margin-bottom:8px}p,small{color:#565f5c}a,.up{color:#116c60}.down{color:#b04120}section{background:white;padding:18px 22px;border-radius:12px;margin:20px 0}
+nav{justify-content:start}button{border:0;background:#efefec;padding:10px 14px;border-radius:6px;font:inherit;cursor:pointer;color:inherit}button[aria-pressed=true]{color:white;background:#263531}
+table{border-collapse:collapse;width:100%}th,td{padding:8px;text-align:right;border-top:1px solid #e5e7e4}th{font-size:13px;color:#626864}tr>:first-child{text-align:left}summary{cursor:pointer;padding:10px 0}details{border-top:1px solid #e5e7e4}details b{float:right}details[open]{padding-bottom:14px}.chips{display:grid;grid-template-columns:60px repeat(5,1fr);gap:3px;align-items:center;margin:4px 0}.chips span{height:40px;border-radius:4px}#state{font-weight:650}#fail{overflow-wrap:anywhere}
+@media(max-width:540px){body{font-size:13px}main{padding:16px 10px}section{padding:14px 10px}td,th{padding:8px 3px;font-size:12px}button{padding:9px}small{font-size:12px}}
+</style>
+<main><header><strong>NORD</strong><span id="state"></span></header>
+<h1>平直 sRGB · 三维 LUT 回归评测</h1>
+<p>对照哈苏官网 JPEG。基线为 a9fde2f 的 FFF 曲线，候选为当前被测曲线。强度均为 100%，其他调整归零。各项误差越低越好。</p>
+<section><nav><button id="a">3FR · 8 组</button><button id="b">FFF · 5 组</button></nav>
+<p id="count"></p><table><thead><tr><th>误差</th><th>基线</th><th>候选</th><th>变化</th><th>上限</th></tr></thead><tbody id="scores"></tbody></table>
+<h2>逐张总色差 ΔE₀₀</h2><p>展开查看同一区域的色块和各项误差。每列取基线色差第 10、30、50、70、90 百分位附近的样本。</p><div id="photos"></div></section>
+<p id="fail" class="down"></p>
+<p>每张照片等权。所有方案使用相同取样和色相筛选。等明度比较仅替换 Lab 的 L*。3FR 样本未用于原 FFF 拟合，但本次调参参考过这批结果。另 5 张 FFF 的预览参与过原拟合。两组均用于版本跟踪，不代表新场景盲测。</p>
+<a href="https://github.com/Ed4ward/nord/tree/main/research/bench">评测说明与脚本</a>　<a href="https://www.hasselblad.com/learn/sample-images/x-system/">哈苏官方样片库</a></main>
+<script>
+const data=__RESULTS__, $=id=>document.getElementById(id),names=['综合 ΔE₀₀','等明度 ΔE₀₀','明度 L*','彩度 C*','色相角 °'];
+function table(d,limits){
+ return names.map((name,i)=>{const a=d.old[i],b=d.new[i],diff=b-a;
+ return '<tr><td>'+name+'</td><td>'+a.toFixed(3)+'</td><td>'+b.toFixed(3)+'</td><td class="'+(diff>0?'down':'up')+'">'+(diff>0?'+':'')+diff.toFixed(3)+'</td>'+(limits?'<td>'+limits[i].toFixed(2)+'</td>':'')+'</tr>'}).join('')
+}
+function show(i){
+ $('a').setAttribute('aria-pressed',!i);$('b').setAttribute('aria-pressed',!!i);
+ const g=data.groups[i],set=i?data.photos.slice(8):data.photos.slice(0,8);
+ $('count').textContent=g.n.toLocaleString('en-US')+' 个区域，色相固定比较 '+g.n_hue.toLocaleString('en-US')+' 个区域。'+set.length+' 张中 '+g.wins+' 张总色差下降。';
+ $('scores').innerHTML=table(g,data.limits[i]);
+ $('photos').innerHTML=set.map(d=>'<details><summary><b class="'+(d.old[0]<d.new[0]?'down':'up')+'">'+d.old[0].toFixed(2)+' → '+d.new[0].toFixed(2)+'</b>'+d.jpeg.split('/').pop()+'</summary><small>'+d.credit+' · '+d.n+' 个区域 · <a href="'+d.jpeg+'" target="_blank" rel="noreferrer">官网 JPEG</a></small><table>'+table(d)+'</table>'+['基线','候选','官网图'].map((label,j)=>'<div class="chips">'+label+d.colors.map(c=>'<span title="'+c[j]+'" style="background:'+c[j]+'"></span>').join('')+'</div>').join('')+'</details>').join('');
+}
+$('state').textContent=data.errors.length?'回归未通过':'回归通过';$('state').className=data.errors.length?'down':'up';$('fail').textContent=data.errors.join(' · ');
+$('a').onclick=()=>show(0);$('b').onclick=()=>show(1);show(0)
+</script></html>

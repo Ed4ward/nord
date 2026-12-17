@@ -1,0 +1,80 @@
+[
+  {
+    "id": 0,
+    "raw": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-09.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-09.jpg",
+    "credit": "X1D II 50C + XCD 4/21"
+  },
+  {
+    "id": 1,
+    "raw": "https://cdn.hasselblad.com/samples/B0000994.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/B0000994.jpg",
+    "credit": "X1D-50C + XCD 4/21\n© Haitong Yu"
+  },
+  {
+    "id": 2,
+    "raw": "https://cdn.hasselblad.com/samples/B0001395.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/B0001395.jpg",
+    "credit": "X1D II 50C + XCD 4/21\n© Haitong Yu"
+  },
+  {
+    "id": 3,
+    "raw": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-01.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-01.jpg",
+    "credit": "X1D-50C + XCD 3,5/45\n© Hengki Koentjoro"
+  },
+  {
+    "id": 4,
+    "raw": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-03.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-03.jpg",
+    "credit": "X1D-50C + XCD 3,5/45\n© Hengki Koentjoro"
+  },
+  {
+    "id": 5,
+    "raw": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-04.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-04.jpg",
+    "credit": "X1D-50C + XCD 3,5/45\n© Hengki Koentjoro"
+  },
+  {
+    "id": 6,
+    "raw": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-06.3FR",
+    "jpeg": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-06.jpg",
+    "credit": "X1D II 50C + XCD 1,9/80"
+  },
+  {
+    "id": 7,
+    "raw": "https://cdn.hasselblad.com/f/77891/x/d1ce5d1695/00378.3FR",
+    "jpeg": "https://cdn.hasselblad.com/f/77891/6200x8272/2f3ad39071/00378.jpg",
+    "credit": "X1D II 50C + HC 2,2/100 (1,8/80)"
+  },
+  {
+    "id": 8,
+    "raw": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-02.fff",
+    "jpeg": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-02.jpg",
+    "credit": "X1D II 50C + XCD 4/21"
+  },
+  {
+    "id": 9,
+    "raw": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-01.fff",
+    "jpeg": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-01.jpg",
+    "credit": "X1D II 50C + XCD 4/45P"
+  },
+  {
+    "id": 10,
+    "raw": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-02.fff",
+    "jpeg": "https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-02.jpg",
+    "credit": "X1D II 50C + XCD 4/45P"
+  },
+  {
+    "id": 11,
+    "raw": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-01.fff",
+    "jpeg": "https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-01.jpg",
+    "credit": "X1D II 50C + XCD 2,8/65"
+  },
+  {
+    "id": 12,
+    "raw": "https://cdn.hasselblad.com/f/77891/x/f3c22318d0/02709.fff",
+    "jpeg": "https://cdn.hasselblad.com/f/77891/8272x6200/2a5f0c25ad/02709.jpg",
+    "credit": "X1D II 50C + HC 2,2/100 (1,8/80)"
+  }
+]

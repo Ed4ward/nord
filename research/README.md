@@ -64,3 +64,7 @@ python3 reproduce.py
 | 6566.fff | [raw.pixls.us 6566](https://raw.pixls.us/getfile.php/6566/nice/Hasselblad%20-%20X2D%20100C%20-%2016bit%20%284:3%29.fff) |
 | 6567.3FR | [raw.pixls.us 6567](https://raw.pixls.us/getfile.php/6567/nice/Hasselblad%20-%20X2D%20100C%20-%2016bit%20%284:3%29.3FR) |
 | 6568.fff | [raw.pixls.us 6568](https://raw.pixls.us/getfile.php/6568/nice/Hasselblad%20-%20X2D%20100C%20-%2016bit%20%284:3%29.fff) |
+
+## 色相校正与持续评测
+
+平直 sRGB 现默认使用「X 系列 · 色相校正」。原版 FFF 和机内预览仍可选择。上述历史标定结果保留用于对照。新版以独立发布的官网 JPEG 为测量目标，见[离线评测及逐项结果](bench/README.md)。在仓库根目录执行 `python3 research/bench/run.py` 即可复测。

@@ -21,3 +21,5 @@ NORD 的原创代码采用 [MIT 许可证](LICENSE)。以下摄影作品保留�
 应用包含拟合参数、采样色值和验证结果。仓库未分发上述对拍原图，也不授予对第三方文章、照片或商标的使用权。
 
 「平直 sRGB」曲线来自对[哈苏 X 系列官方样片](https://www.hasselblad.com/learn/sample-images/x-system/)及 [raw.pixls.us](https://raw.pixls.us/) 编号 6565–6568 的独立测量。[研究记录及复算脚本](research/README.md)列出文件来源、数据处理和验证限制。
+
+[离线回归样本](research/bench/)仅包含从哈苏官网 X 系列样片取得的数值及其来源，未附原始照片。文件链接及页面署名见 [sources.json](research/bench/sources.json)。
