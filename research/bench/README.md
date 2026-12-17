@@ -1,5 +1,65 @@
 # NORD 离线色彩回归
 
+## 跨品牌对拍 · 45 对照片
+
+[新版交互报告](https://ed4ward.github.io/nord/research/bench/results/multi.html)列出新增 25 对实拍的逐张误差、品牌、来源和实际 PNG 导出结果。旧日光 9 对、人像与近景 11 对保留在单独两个集合中。总计 6,662 个区域，其中 3,143 个用于色相统计。三个集合使用不同的留出方式，不合并成一个分数。
+
+### 离线自动迭代
+
+从仓库根目录运行，需要 Python 3、NumPy、SciPy、scikit-image 和 Node.js 24。常规复算无需原图、网络或模型。
+
+```sh
+python3 research/bench/multi.py --goal --output /tmp/nord-multi
+python3 research/bench/test_multi.py
+```
+
+每次调用网页内的真实 33³ LUT 构造器和插值器。输出 multi.html、multi.csv 和 multi.json。JSON 保留各轮候选排名、参数与固定数据校验值。仅需拟合系数时用 `--fit-only`。脚本不修改网页。工程回退或数据不一致返回 1，使用 `--goal` 时未全部达标返回 2，通过返回 0。严格验收复用 run.py 的量程、圆周色相差与小于号，逐对、场景组、品牌、来源和集合都要通过。旧版和原图仅用于对照。
+
+### 新样本与归属
+
+| 来源 | 非哈苏输入 | 哈苏参照 | 对数 | 取样区域 | 限制 |
+|---|---|---|---:|---:|---|
+| [James Popsys](https://james-popsys-az1h.squarespace.com/blog/2025/1/22/a-comparison-of-files) | Leica Q3 43、Sony α7R V | X2D | 10 | 3,205 | 作者明确使用编辑成片，五处场景 |
+| [Arnd v. Wedemeyer](https://arnds.photos/es/blog/comparativa-de-equipo-color-y-bokeh) | Fujifilm X-T5、GFX 100 II、Leica SL3、Sony α7R V | X2D 100C | 5 | 140 | 作者标注未编辑、标准配置，镜头焦距和景深不同 |
+| [梁梦麟，爱范儿](https://www.ifanr.com/1235964) | iPhone 8 Plus、Sony α7R | X1D II 50C | 5 | 1,178 | 城市远景按同一场景处理，未重复计入放大裁切 |
+| [Tyler Stalman、Jason Eng，PetaPixel](https://petapixel.com/2018/01/02/google-pixel-2-camera-stacks-20000-hasselblad/) | Google Pixel 2 | H4D | 2 | 21 | 采用配图标注，棚拍人物姿态不同，仅有少数对应区域 |
+| [周意保，Notebookcheck](https://www.notebookcheck.net/Oppo-Find-X9-Pro-dares-to-compare-photos-with-11-000-Hasselblad-system-camera.1126975.0.html) | OPPO Find X9 Pro | X2D II 100C | 1 | 66 | 厂商发布的缩图 |
+| [Andrej Macenauer，FotoAparát.cz](https://www.fotoaparat.cz/clanek/tisk/1892/) | Canon EOS 5DS R | X1D | 2 | 134 | ACR 显影，日景和夜景各一张 |
+
+[逐对清单](multi-sources.json)含机型、文件链接、处理方式、几何内点数和误差中位数。仅保留数值，不分发照片。不同机身与作者的显影、光照、镜头、曝光和构图差异混在一起。该结果衡量与公开成片的接近程度，不能推断哈苏专有处理流程，也无法给设备排名。
+
+### 筛选和评测设计
+
+1. 按来源说明和画面内容筛选对拍。转正 EXIF 方向，依据 ICC 转 sRGB，未标记按 sRGB 处理。保持比例，长边最多 1100 像素。使用 SIFT 双向匹配，近邻距离比小于 0.80。RANSAC 单应估计保留重投影误差不超过 4 像素的内点。两边各自中心间距至少 18 像素，取 15 × 15 区域中值。输入与参照 C* 都不低于 10 才测色相。
+2. 在 31 个候选对中，要求至少 8 个区域、至少 3 个色相区域。112、114、116、120、122、127 没有满足要求。按几何位置和固定色相掩码筛选，不按候选得分移除难例。最终 4,744 个区域，2,027 个用于色相。25 对按 13 个场景组、6 个来源逐层等权，避免某一组大量纹理点主导结果。原片中移动、虚焦和视差仍会造成误差。
+3. b54e369 的系数保持冻结。只从输入图像计算亮度、反差和截顶至 60 的平均 C*。新校正对低彩度和亮部占比高的画面分别限制明度、彩度和色相变化。低彩度场景允许中间调适度提亮，最大增加 4 个 L* 单位。「保留明度」不做主动明度校正。运行时不读取品牌、配对编号或目标照片。导出的 LUT 针对当前图像。
+4. 每轮排除整个来源，用其他来源分别搜索明度 7 个、彩度 9 个、色相 9 个配置。各分量按误差排名取前三组的参数均值，再联合渲染留出来源。单轴筛选时其他两轴采用旧参数。整篇文章的所有机型及共用的哈苏图像一起留出。全量拟合用于应用上线，单列为诊断。规则设计和多次迭代看过开发集结果，不能当作独立盲测。
+5. 旧日光沿用原有逐场景留出系数，人像和近景采用原有保护设置，另检查实际新增的彩度输入对两组的影响。主基准使用 multi.py。原 daylight.py 的四个统计量仍复现旧版，不能用来评估本次新增参数。
+
+### 结果
+
+| 新增 25 对，量程百分比 | ΔE₀₀ | 等明度 ΔE₀₀ | L* | C* | 色相 |
+|---|---:|---:|---:|---:|---:|
+| 输入原图 | 7.096 | 3.310 | 6.719 | 3.164 | 3.423 |
+| 旧版 | 7.392 | 3.412 | 7.092 | 3.372 | 3.537 |
+| 新版，按来源留出 | 7.077 | 3.372 | 6.722 | 3.253 | 3.531 |
+| 新版，浏览器整图留出导出 | 7.079 | 3.374 | 6.719 | 3.233 | 3.590 |
+
+与旧版相比，15 对综合误差下降、3 对持平、7 对上升。与输入原图相比，综合收益很小，另四项仍偏高。留出色块的 125 个逐对指标均未低于 1%。初始候选的综合误差曾降到 7.031%，但使旧人像与近景的彩度误差从 2.976% 增至 3.060%，未采用。当前旧日光的五项均不变，人像与近景的综合误差从 5.435% 降至 5.429%。
+
+### 原文件复查（可选）
+
+需另装 Pillow、opencv-python、Playwright 和 Chromium。根据清单将每份下载的源文件以 input 或 target 字段值加 .jpg 存到本地，同一目标只存一次。网页的缩图、ICC 转换或解码器若有变化，脚本会核验失败。使用系统 Chrome 时在 node 命令前加 `NORD_CHROME=1`。准备和导出命令使用空目录。
+
+```sh
+python3 research/bench/multi_prepare.py /path/to/files /tmp/nord-input
+node research/bench/multi-browser.cjs /tmp/nord-input /tmp/nord-multi/multi.json /tmp/nord-exports
+python3 research/bench/multi.py --inputs /tmp/nord-input --exports /tmp/nord-exports --goal --output /tmp/nord-full
+```
+
+本版已复核全部 4,744 个区域的两边原始读数。端到端检查在浏览器中切换至对应来源留出参数，仅载入输入 PNG，按清单的日光或保留明度模式真实导出，再取样。它与先取中值再渲染的色块分数有轻微差异。
+
+
 ## 普通相机和手机 · 无机内预览
 
 [交互报告](https://ed4ward.github.io/nord/research/bench/results/daylight.html)提供逐张、逐组和设备留出结果，可切换原始单位与量程百分比。工具内选择「实拍标定 → 相机 / 手机」。户外日光用「自适应」，人像或近景用「保留明度」。原固定日光 LUT 仍在同一下拉菜单中。默认自然预设、平直输入和相机专用方案相互独立。

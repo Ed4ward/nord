@@ -271,7 +271,7 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <p><a href="https://www.hasselblad.com/learn/hasselblad-natural-colour-solution/" target="_blank" rel="noopener noreferrer">哈苏自然色彩解决方案（HNCS）</a>结合传感器校准、专有查找表和胶片曲线。NORD 用独立设计的曲线模拟其自然、平滑的观感，属于非官方模拟。「实拍标定」依据同场景对拍和哈苏原始文件的内嵌预览独立拟合。</p>
 <h3>从明暗到色彩</h3><p>浏览器将照片解码为 sRGB。在线性 RGB 中调整曝光和冷暖，再进入 OKLab 空间，平滑调整明度和色度。红橙色相的饱和度变化较小，接近色域边界时逐渐降低色度。肤色保护依据色相，不识别人脸。</p>
 <h3>三种自定义预设</h3><p>自然色彩保留中性灰，柔化高光，轻微调整蓝绿。柔和人像提亮中间调、减弱反差。北欧风光加深蓝色，给暗部加入冷调。强度只控制预设，基础调整独立生效。</p>
-<h3>实拍标定</h3><p>相机或手机拍摄的日光 JPEG 请选「相机 / 手机」。默认按输入图像的亮部占比和反差，分别调节明度、彩度和色相。无需机内预览。人像或静物近景建议从下拉菜单选「保留明度」，只微调彩度和色相。也可切回原固定 LUT。GFX100S II 人像和 Find X9 Ultra 街景有专门方案。「平直 sRGB」默认用「X 系列 · 色相校正」，以输入色相为基准，分区调整明度、色相和彩度。下拉菜单可切回机内或 FFF 预览曲线。这三项适合只经过矩阵转换和 sRGB 编码、尚未加入成像曲线的照片。普通 JPEG 用它容易过亮。强度 100% 对应拟合结果。</p>
+<h3>实拍标定</h3><p>相机或手机拍摄的日光 JPEG 请选「相机 / 手机」。默认按输入图像的亮部占比、反差和整体彩度，分别调节明度、彩度和色相。无需机内预览。人像或静物近景建议从下拉菜单选「保留明度」，只微调彩度和色相。也可切回原固定 LUT。GFX100S II 人像和 Find X9 Ultra 街景有专门方案。「平直 sRGB」默认用「X 系列 · 色相校正」，以输入色相为基准，分区调整明度、色相和彩度。下拉菜单可切回机内或 FFF 预览曲线。这三项适合只经过矩阵转换和 sRGB 编码、尚未加入成像曲线的照片。普通 JPEG 用它容易过亮。强度 100% 对应拟合结果。</p>
 <button class="reportLink" id="more">查看样本、方法和验证数据 ↗</button>
 <h3>16 位 · 空间色彩</h3><p>导入平直 sRGB 的 16 位 RGB / RGBA PNG（非交错、无 ICC 和 EXIF，手机限 400 万、桌面限 1200 万像素）。自动启用邻域校正。已调色的 PNG 可切换到「色彩预设」。预览显示为 8 位，导出选 PNG · 16 位保留精度。</p>
 <p>实验性支持 X1D / X1D II 50C 的部分文件。3FR 采用 4 × 4 像素合并，输出约 320 万像素。FFF 读取 16 位 RGB 预览层。两者都利用内嵌预览辅助，导出尺寸以解码结果为准。空间模式先做标定，再做去雾和基础调整。</p>
@@ -292,7 +292,16 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <tr><td>等明度 ΔE₀₀</td><td>3.54%</td><td>4.42%</td></tr>
 <tr><td>综合 ΔE₀₀</td><td>5.39%</td><td>7.20%</td></tr></tbody></table>
 <p>固定比较 64,563 个区域，其中 12,827 个用于色相。与原 FFF 曲线相比，12 张综合改善，B0000994 略差。不同位置的相同 RGB 可能对应不同的参照色，单张全局 LUT 无法区分。选参参考过这批照片，结果用于版本回归。<a href="https://github.com/Ed4ward/nord/tree/main/research/bench" target="_blank" rel="noreferrer">查看评测方法</a></p>
-<h3>相机 / 手机 · 自适应日光</h3>
+<h3>跨品牌 · 新增 25 对实拍</h3>
+<p>对比 Sony、Leica、Canon、Fujifilm、Apple、Google 和 OPPO 与哈苏的同场景照片。调色时只用输入照片。低彩度日光画面减少压暗，亮部较多时减弱彩度与色相调整。人像和近景建议在「相机 / 手机」里选择「保留明度」。</p>
+<table><thead><tr><th>归一化误差</th><th>原图</th><th>旧版</th><th>新版</th></tr></thead><tbody>
+<tr><td>综合 ΔE₀₀</td><td>7.096%</td><td>7.392%</td><td>7.077%</td></tr>
+<tr><td>等明度 ΔE₀₀</td><td>3.310%</td><td>3.412%</td><td>3.372%</td></tr>
+<tr><td>明度 L*</td><td>6.719%</td><td>7.092%</td><td>6.722%</td></tr>
+<tr><td>彩度 C*</td><td>3.164%</td><td>3.372%</td><td>3.253%</td></tr>
+<tr><td>色相角</td><td>3.423%</td><td>3.537%</td><td>3.531%</td></tr></tbody></table>
+<p>按 6 个来源轮流留出，4,744 个区域。相比 b54e369，15 对综合色差更低，3 对不变，7 对升高。比原图的平均收益很小，未达到各项低于 1% 的目标。样本包含后期成片，不能代表哈苏直出。<a href="https://ed4ward.github.io/nord/research/bench/results/multi.html" target="_blank" rel="noreferrer">逐张查看误差和来源 ↗</a></p>
+<h3>相机 / 手机 · 首版自适应日光</h3>
 <p>用 9 对跨设备照片、883 个区域比较固定和自适应日光方案。每轮留出整组场景，在其余组内选参、拟合。两种方案均使用 100% 强度。输入只需一张已显影照片。目标是同场景哈苏成片，尚未达到每项误差低于 1%。</p>
 <table><thead><tr><th>归一化误差</th><th>原日光</th><th>自适应</th></tr></thead><tbody>
 <tr><td>色相角</td><td>4.39%</td><td>3.87%</td></tr>
@@ -429,6 +438,16 @@ function anchorHue(input,r,g,b,k){
  return scale===1?best:best.map(v=>v*scale);
 }
 // No EXIF, scene names or reference images. Ignore transparent padding.
+function sceneChroma(data){
+ let weight=0,amount=0;
+ for(let i=0;i<data.length;i+=4){
+  const alpha=data[i+3];
+  if(!alpha)continue;
+  const [,a,b]=labVector(lin(data[i]/255),lin(data[i+1]/255),lin(data[i+2]/255));
+  weight+=alpha;amount+=alpha*Math.min(60,Math.hypot(a,b));
+ }
+ return weight?amount/weight:0;
+}
 function measureScene(rgba){
  let n=0,sum=0,dark=0,bright=0,sq=0;
  for(let j=0;j<rgba.length;j+=4){
@@ -436,9 +455,9 @@ function measureScene(rgba){
   n+=alpha;sum+=y*alpha;sq+=y*y*alpha;
   dark+=alpha*(1-smooth((y-.04)/.26));bright+=alpha*smooth((y-.55)/.33);
  }
- if(!n)return [.45,.2,.2,.2];
+ if(!n)return [.45,.2,.2,.2,0];
  const mean=sum/n;
- return [mean,dark/n,bright/n,Math.sqrt(Math.max(0,sq/n-mean*mean))];
+ return [mean,dark/n,bright/n,Math.sqrt(Math.max(0,sq/n-mean*mean)),sceneChroma(rgba)];
 }
 function readScene(image){
  const c=document.createElement('canvas');c.width=c.height=256;
@@ -449,7 +468,15 @@ function readScene(image){
 // Estimate changes in CIE L*, C* and circular hue from the input alone.
 // Coefficients come from research/bench/daylight.py. The last term uses whole-frame statistics.
 const dayModel=[[-7.186590603, -4.045385501], [-1.698585724, 1.377716011, -2.128302959, 0.638635871, -1.376981703, -0.787556113], [-0.025672447, 0.01939342]];
-function adaptiveDay(r,g,b,scene,k,model,protect){
+// Four-field historical fixtures have no chroma descriptor. Keep their baseline reproducible.
+const multiProfile=[[-1.083333, 1.0], [0.166667, 0.666667], [0.833333, 0.166667]];
+function correctionGains(scene,profile){
+ if(!scene||scene.length<5||!profile)return [1,1,1];
+ const support=smooth((scene[4]-8)/4);
+ const highKey=smooth((scene[2]-.22)/.23);
+ return profile.map(([low,bright])=>(low+(1-low)*support)*(1-highKey*(1-bright)));
+}
+function adaptiveDay(r,g,b,scene,k,model,protect,gains){
  const [fy,a,d]=labVector(r,g,b),L=clamp((116*fy-16)/100),mid=4*L*(1-L);
  const C=Math.hypot(a,d),u=C>1e-4?a/C:0,v=C>1e-4?d/C:0,c=Math.min(C/30,1.5);
  const [light,chroma,hue]=model;
@@ -460,11 +487,11 @@ function adaptiveDay(r,g,b,scene,k,model,protect){
  const contrast=smooth((scene[3]-.13)/.06);
  const soft=(1-contrast)*(1-smooth((scene[2]-.04)/.10));
  const lightK=protect?0:strength*(1-smooth((scene[2]-.20)/.12));
- const Y=clamp(L+lightK*(1-.5*soft)*mid*(light[0]+highlights*light[1])/100);
+ const Y=clamp(L+Math.min(4,gains[0]*lightK*(1-.5*soft)*mid*(light[0]+highlights*light[1]))/100);
  const fade=strength*smooth(C/10)*smooth(mid/.32);
  const delta=chroma[0]+(2*L-1)*chroma[1]+c*(chroma[2]+u*chroma[3]+v*chroma[4])+spread*chroma[5];
- const target=Math.max(0,C+fade*(protect?.45:1)*(.5+.5*contrast)*clamp(delta,-Math.min(10,C*.4),10));
- const angle=fade*clamp(hue[0]+hue[1]*u,-.12,.12);
+ const target=Math.max(0,C+(protect?1+(gains[1]-1)*smooth((scene[3]-.19)/.06):gains[1])*fade*(protect?.45:1)*(.5+.5*contrast)*clamp(delta,-Math.min(10,C*.4),10));
+ const angle=gains[2]*fade*clamp(hue[0]+hue[1]*u,-.12,.12);
  const ca=Math.cos(angle),sa=Math.sin(angle);
  const f=(100*Y+16)/116,dy=labInv(f),du=(u*ca-v*sa)/500,dv=(v*ca+u*sa)/200;
  let low=0,high=target,q=target,result=[dy,dy,dy];
@@ -482,13 +509,14 @@ function adaptiveDay(r,g,b,scene,k,model,protect){
 }
 function table(p){
  const lut=new Float32Array(N**3*3),k=p.mix/100,portrait=p.look===1,land=p.look===2;
+ const gains=correctionGains(p.scene,p.multiProfile===undefined?multiProfile:p.multiProfile);
  const pow=2**p.ev,t=p.warm/100,rr=pow*2**(.36*t),bb=pow*2**(-.48*t);
  const response=p.look===7?cameraResponse:(p.look===6||p.look===8)?filmResponse:null;
  const channels=Array.from({length:N},(_,i)=>lin(i/32));
  let index=0;
  for(const B of channels)for(const G of channels)for(const R of channels){
   let r=R,g=G,b=B;
-  if(p.look===5&&p.scene&&k)[r,g,b]=adaptiveDay(r,g,b,p.scene,k,p.dayModel||dayModel,p.protect);
+  if(p.look===5&&p.scene&&k)[r,g,b]=adaptiveDay(r,g,b,p.scene,k,p.dayModel||dayModel,p.protect,gains);
   r*=rr;g*=pow;b*=bb;
   if(response&&k){
    const input=p.look===8?labVector(r,g,b):null;

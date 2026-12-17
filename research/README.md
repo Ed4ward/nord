@@ -1,5 +1,7 @@
 # NORD 色彩实测与复算
 
+[跨品牌评测 · 45 对照片](bench/README.md) · [新增 25 对逐张报告](https://ed4ward.github.io/nord/research/bench/results/multi.html)
+
 [16 位空间色彩与导出实测](bench/README.md) · [逐图报告](https://ed4ward.github.io/nord/research/bench/results/precision.html)
 
 [打开 NORD](https://ed4ward.github.io/nord/) 后选「实拍标定」。普通室外照片先试「相机 / 手机 → 自适应 · 日光」，人像和近景可选「保留明度」，再拖动强度比较。只有在输入是矩阵转换后、按 sRGB 编码、尚未加入成像曲线的图像时，才建议选「平直 sRGB」。部分 X1D 系列 3FR、FFF 可按上面的 16 位路径导入。

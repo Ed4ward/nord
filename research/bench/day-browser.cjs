@@ -22,7 +22,8 @@ const scenes={...require('./day-scenes.json'),...require('./day-extra.json')};
    for(const i of group){
     await page.setInputFiles('#file',path.join(inputs,i+'.png'));
     await page.waitForFunction(i=>filename===i+'.png'&&!loading,i);
-    const v=await page.evaluate(()=>source.dayScene);
+    // Reproduce b54e369 without the later cross-brand adjustment.
+    const v=await page.evaluate(()=>{source.dayScene=source.dayScene.slice(0,4);return source.dayScene});
     assert(v.every((z,j)=>Math.abs(z-scenes[i][j])<.003),'Source statistics changed '+i);
     await page.click('#pairTab');await page.click('#day');
     await page.selectOption('#dayMode',k===6?'protect':'auto');
