@@ -1,5 +1,7 @@
 # NORD 色彩实测与复算
 
+[16 位空间色彩与导出实测](bench/README.md) · [逐图报告](https://ed4ward.github.io/nord/research/bench/results/precision.html)
+
 [打开 NORD](https://ed4ward.github.io/nord/) 后选「实拍标定」。普通室外照片先试「日光照片」，再拖动强度比较。只有在输入是矩阵转换后、按 sRGB 编码、尚未加入成像曲线的图像时，才建议选「平直 sRGB」。浏览器不会直接解码 3FR 或 FFF。
 
 ## 测量结果

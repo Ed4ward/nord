@@ -231,7 +231,7 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <header>
 <div class="brand"><svg class="mark" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="blade" d="M7.5 0 18 -18" fill="none" stroke="white" stroke-width="1.9"/></defs><circle r="20"/><path fill="white" d="M7.5 0 3.75 6.5H-3.75L-7.5 0-3.75-6.5H3.75Z"/><g id="iris"></g></svg><h1 class="word">NORD</h1></div>
 <div class="tools"><button class="plain" id="info" data-icon="info" title="色彩原理"><span>色彩原理</span></button><button class="action" id="open" data-icon="upload"><span>导入<span class="wide">照片</span></span></button><button class="action dark" id="save" data-icon="download" disabled><span>导出<span class="wide">照片</span></span></button></div>
-<input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif">
+<input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif,.3fr,.fff">
 </header>
 <main>
 <div class="workspace">
@@ -250,7 +250,7 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <section id="colors"><div id="tabs"><button id="styleTab" data-icon="layers">色彩预设</button><button id="pairTab" data-icon="pair">实拍标定</button></div>
 <div class="presets"></div>
 <div id="paired" hidden>
-<div class="row"><span class="muted" id="chooseSource">选择输入照片</span><select hidden id="curveTarget" aria-label="曲线参照"><option value="8">X 系列 · 色相校正</option><option value="7">X2D · 机内预览</option><option value="6">X 系列 · FFF 预览</option></select><button class="reportLink" id="evidence">查看数据</button></div>
+<div class="row"><span class="muted" id="chooseSource">选择输入照片</span><select hidden id="curveTarget" aria-label="曲线参照"><option id="deep" disabled hidden value="9">16 位 · 空间色彩</option><option value="8">X 系列 · 色相校正</option><option value="7">X2D · 机内预览</option><option value="6">X 系列 · FFF 预览</option></select><button class="reportLink" id="evidence">查看数据</button></div>
 <div class="sources">
 <button class="camera" id="day"><i></i>日光照片<span>户外 JPEG · X2D II</span></button>
 <button class="camera" id="film"><i></i>平直 sRGB<span>色相校正 / 原曲线</span></button>
@@ -266,19 +266,23 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <button id="adjustTool" data-icon="controls" aria-controls="tune">调整</button>
 <button id="histTool" data-icon="graph" aria-controls="scope">直方图</button>
 </nav></aside></main>
-<dialog id="pick"><div class="row"><h2>选择示例照片</h2><button class="ico close" data-icon="close" title="关闭"></button></div><div class="samples"></div><p>切换示例会重置调整。导入本地照片会保留已选标定方案，强度和基础调整恢复默认。也可以将照片直接拖到窗口中，或粘贴剪贴板中的图片。</p><button class="action dark" id="browse" data-icon="upload">导入本地照片</button></dialog>
+<dialog id="pick"><div class="row"><h2>选择示例照片</h2><button class="ico close" data-icon="close" title="关闭"></button></div><div class="samples"></div><p>支持 JPEG、PNG、WebP 及部分 X1D 系列 3FR / FFF。16 位平直 PNG 和支持的相机文件自动启用空间色彩。切换示例会重置调整。也可以将照片直接拖到窗口中，或粘贴剪贴板中的图片。</p><button class="action dark" id="browse" data-icon="upload">导入本地照片</button></dialog>
 <dialog id="about"><div class="row"><h2>哈苏色彩模拟原理</h2><button class="ico close" data-icon="close" title="关闭"></button></div>
 <p><a href="https://www.hasselblad.com/learn/hasselblad-natural-colour-solution/" target="_blank" rel="noopener noreferrer">哈苏自然色彩解决方案（HNCS）</a>结合传感器校准、专有查找表和胶片曲线。NORD 用独立设计的曲线模拟其自然、平滑的观感，属于非官方模拟。「实拍标定」依据同场景对拍和哈苏原始文件的内嵌预览独立拟合。</p>
 <h3>从明暗到色彩</h3><p>浏览器将照片解码为 sRGB。在线性 RGB 中调整曝光和冷暖，再进入 OKLab 空间，平滑调整明度和色度。红橙色相的饱和度变化较小，接近色域边界时逐渐降低色度。肤色保护依据色相，不识别人脸。</p>
 <h3>三种自定义预设</h3><p>自然色彩保留中性灰，柔化高光，轻微调整蓝绿。柔和人像提亮中间调、减弱反差。北欧风光加深蓝色，给暗部加入冷调。强度只控制预设，基础调整独立生效。</p>
 <h3>实拍标定</h3><p>日光拍的普通 JPEG 试「日光照片」。GFX100S II 人像和 Find X9 Ultra 街景有专门方案。「平直 sRGB」默认用「X 系列 · 色相校正」，以输入色相为基准，分区调整明度、色相和彩度。下拉菜单可切回机内或 FFF 预览曲线。这三项适合只经过矩阵转换和 sRGB 编码、尚未加入成像曲线的照片。普通 JPEG 用它容易过亮。强度 100% 对应拟合结果。</p>
 <button class="reportLink" id="more">查看样本、方法和验证数据 ↗</button>
-<h3>去雾</h3><p>根据局部暗通道估算雾量，再沿画面边缘平滑处理。去雾在调色之前生效。薄雾可先试 20%–35%，再对比天空和远景。过高的强度可能让阴影变暗。去雾仅随照片导出。</p>
+<h3>16 位 · 空间色彩</h3><p>导入平直 sRGB 的 16 位 RGB / RGBA PNG（非交错、无 ICC 和 EXIF，手机限 400 万、桌面限 1200 万像素）。自动启用邻域校正。已调色的 PNG 可切换到「色彩预设」。预览显示为 8 位，导出选 PNG · 16 位保留精度。</p>
+<p>实验性支持 X1D / X1D II 50C 的部分文件。3FR 采用 4 × 4 像素合并，输出约 320 万像素。FFF 读取 16 位 RGB 预览层。两者都利用内嵌预览辅助，导出尺寸以解码结果为准。空间模式先做标定，再做去雾和基础调整。</p>
+<h3>去雾</h3><p>根据局部暗通道估算雾量，再沿画面边缘平滑处理。普通模式在调色前去雾。薄雾可先试 20%–35%，再对比天空和远景。过高的强度可能让阴影变暗。去雾仅随照片导出。</p>
 <h3 class="phoneOnly">触屏操作</h3><p class="phoneOnly">双指缩放，放大后单指拖动，双击切换放大和适应。在效果模式下长按照片可查看原图，松手恢复。对比模式下拖动白线查看差异。</p><h3>如何比较</h3><p>按住空格查看原图，选择「对比」可拖动分界线。双击调整项可还原单项。直方图按预览图采样。「导出照片」也能保存 33³ 的 sRGB 查找表。</p>
-<h3>格式与隐私</h3><p>照片只在浏览器本地处理。推荐 JPEG、PNG 或 WebP。HEIC 取决于浏览器。请先将 RAW 或 HDR 显影为标准动态范围照片。无法还原已裁切的高光或原始传感器数据。</p>
+<h3>格式与隐私</h3><p>照片只在浏览器本地处理。推荐 JPEG、PNG 或 WebP。HEIC 取决于浏览器。请先将其他 RAW 或 HDR 显影为标准动态范围照片。无法还原已裁切的高光或原始传感器数据。</p>
 <p style="margin-top:15px">Unsplash 示例摄影 · <a href="https://unsplash.com/photos/XBaklIFBd8U" target="_blank" rel="noreferrer">Alan Jiang</a>、<a href="https://unsplash.com/photos/nVrPtMsssXk" target="_blank" rel="noreferrer">Daniel Gamez</a>、<a href="https://unsplash.com/photos/GTLHHWZGMAs" target="_blank" rel="noreferrer">Alex He</a></p></dialog>
 <dialog id="report"><div class="row"><h2>实拍标定 · 验证数据</h2><button class="ico close" data-icon="close" title="关闭"></button></div>
 <p>平均色差 ΔE₀₀ 越小，颜色越接近参照。下方日光和机型专用方案按组留出验证，旧版指「自然色彩」85%，标定强度为 100%，基础调整归零。</p>
+<h3>16 位 · 空间色彩</h3>
+<p>对照同一批官网 JPEG，加入文件自带的预览及邻域后，色块综合误差从 5.39% 降到 4.69%（3FR），从 7.20% 降到 4.74%（FFF）。尚未达到各项低于 1% 的目标。普通 PNG 没有机内预览，不能套用这些数字。<a href="https://ed4ward.github.io/nord/research/bench/results/precision.html" target="_blank" rel="noreferrer">查看逐图对照和实际导出结果 ↗</a></p>
 <h3>平直 sRGB · 色相校正</h3>
 <p>目标是每项误差严格低于 1%。对照<a href="https://www.hasselblad.com/learn/sample-images/x-system/" target="_blank" rel="noreferrer">哈苏官网 X1D 系列 JPEG</a>，两组均未达标。每张照片等权，色相角按 180° 归一化，其他指标按 100 归一化。</p>
 <table><thead><tr><th>归一化误差</th><th>3FR · 8 张</th><th>FFF · 5 张</th></tr></thead><tbody>
@@ -318,7 +322,7 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <p>四组日光街景均改善。另测一组瓶装饮料近景，色差从 5.40 增至 8.59，建议在日光街景以外关闭此方案。手机的局部 HDR、镜头眩光和景深差异无法用全局查找表消除。</p>
 <h3>怎样理解结果</h3><p>这是同一批样本上的探索性分组交叉验证。筛选适用场景时参考了样本表现，尚无独立摄影师的盲测。曝光、构图、后期和压缩也会改变色差。表中按留组模型的 33³ 查找表计算，应用使用各方案入选的训练样本重新拟合，6567 只用于复测。不会自动识别机型。</p></dialog>
 <dialog id="export"><div class="row"><h2>导出照片</h2><button class="ico close" data-icon="close" title="关闭"></button></div>
-<label class="row fields">文件格式<select id="format"><option value="jpeg">JPEG · 高品质</option><option value="png">PNG · 无损</option><option value="cube">LUT · .cube</option></select></label>
+<label class="row fields">文件格式<select id="format"><option value="jpeg">JPEG · 高品质</option><option value="png">PNG · 无损</option><option id="deepPng" value="png16" disabled hidden>PNG · 16 位</option><option id="cube" value="cube">LUT · .cube</option></select></label>
 <label class="row fields" id="resolution">输出尺寸<select id="scale"></select></label>
 <p id="note"></p><p id="status" role="status"></p><button id="download" class="action dark" data-icon="download">保存到本地</button><button class="action" id="share" data-icon="upload" hidden>系统分享</button></dialog>
 <div id="drop" hidden>松开以导入照片</div><div id="toast" role="status" hidden></div>
@@ -341,7 +345,7 @@ graph:'M3 20V10m4 10V5m5 15V9m5 11V3m4 17v-7',close:'m6 6 12 12M6 18 18 6',arrow
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 all('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)));
 $('iris').innerHTML=Array.from({length:6},(_,i)=>'<use href="#blade" transform="rotate('+i*60+')"/>').join('');
-const pics=JSON.parse($('photos').textContent),names=['Dolomites.jpg','Portrait.jpg','Lofoten.jpg'],looks=['自然色彩','柔和人像','北欧风光','GFX-人像','X9-日光','户外日光','X系列-FFF','X2D-机内','X系列-色相校正'];
+const pics=JSON.parse($('photos').textContent),names=['Dolomites.jpg','Portrait.jpg','Lofoten.jpg'],looks=['自然色彩','柔和人像','北欧风光','GFX-人像','X9-日光','户外日光','X系列-FFF','X2D-机内','X系列-色相校正','空间色彩'];
 const profile=[[0.0, -0.006665206317766028, -0.0014632765088374042], [[-0.044350261177474815, 0.004593821169859102, -0.0032514156174822625], [-0.0017365040167206434, -0.002000879300024435, -0.0007842902732354349], [-0.00023597404999550425, -0.001281695218757528, -9.871448576871242e-05], [-0.0041780971085725776, 0.00031637265291645163, -0.0035228620608037083]]];
 const daylight=[[-0.019813411, 0.000679146, -0.001648385], [-0.007110939, -0.001870829, -0.000714615], [-0.001865509, -0.00508102, 0.001794999], [0.00068077, 0.003748149, -0.004865479], [-0.017622279, 0.000782223, -0.00185588], [-0.018822891, 0.000640611, -0.001314346]];
 const filmResponse=[[0.0, 0.0300521, 0.0616389, 0.0961895, 0.1421669, 0.1913494, 0.2397801, 0.292179, 0.3493598, 0.4136941, 0.4779401, 0.5379406, 0.5930465, 0.6496723, 0.6975024, 0.7386294, 0.7736657, 0.8032372, 0.8282153, 0.8494766, 0.8612012, 0.880907, 0.9007793, 0.9191856, 0.9354598, 0.9488061, 0.9567211, 0.9626587, 0.9703219, 0.9780408, 0.985475, 0.9927658, 1.0], [[-0.0163898, -0.0575103], [-0.0463261, 0.116652], [-0.0069261, 0.0139713], [0.0062041, -0.0133722]]];
@@ -506,6 +510,78 @@ function apply(data,lut){
   }
  }
 }
+// Continuous trilinear lookup, encoded sRGB in [0,255]. Never index the 8-bit fraction table here.
+function interpolate16(lut,r,g,b,out,i){
+ const x=clamp(r/255)*32,y=clamp(g/255)*32,z=clamp(b/255)*32;
+ const a=Math.min(31,x|0),d=Math.min(31,y|0),e=Math.min(31,z|0);
+ const u=x-a,v=y-d,w=z-e,Y=N*3,Z=plane*3;
+ let j=3*(a+N*d+plane*e);
+ for(let c=0;c<3;c++,j++){
+  const lo=(lut[j]*(1-u)+lut[j+3]*u)*(1-v)+(lut[j+Y]*(1-u)+lut[j+Y+3]*u)*v;
+  const hi=(lut[j+Z]*(1-u)+lut[j+Z+3]*u)*(1-v)+(lut[j+Z+Y]*(1-u)+lut[j+Z+Y+3]*u)*v;
+  out[i+c]=lo*(1-w)+hi*w;
+ }
+}
+function colorLab(r,g,b){return labVector(lin(r/255),lin(g/255),lin(b/255))}
+function spatial16(lut,r,g,b,kind,mr,mg,mb,cr,cg,cb,out,i){
+ interpolate16(lut,r,g,b,out,i);
+ let [y,a,d]=colorLab(out[i],out[i+1],out[i+2]);
+ // As a local edge gets stronger, favour the centre over the neighbourhood.
+ const distance=((mr-cr)**2+(mg-cg)**2+(mb-cb)**2)/3;
+ const edge=kind?100:1024,weight=edge/(edge+distance);
+ const [gy,ga,gd]=colorLab(cr+weight*(mr-cr),cg+weight*(mg-cg),cb+weight*(mb-cb));
+ if(kind){
+  // Smooth chroma over a wider range than lightness to keep fine edges.
+  const chroma=784/(784+distance);
+  const [,ca,cd]=colorLab(cr+chroma*(mr-cr),cg+chroma*(mg-cg),cb+chroma*(mb-cb));
+  y+=(kind===1?.68:.93)*(gy-y);
+  a+=(kind===1?.54:.90)*(ca-a);
+  d+=(kind===1?.64:.90)*(cd-d);
+ }
+ const l=clamp((116*y-16)/100),mid=4*l*(1-l);
+ if(kind===1){
+  y+=mid*2.4/116;a+=mid*.7;d+=mid*.7;
+ }else if(!kind){
+  const context=smooth((Math.hypot(ga,gd)-7)/12);
+  y+=mid*.9*(context-.35)/116;
+ }
+ const X=.95047*labInv(y+a/500),Y=labInv(y),Z=1.08883*labInv(y-d/200);
+ out[i]=srgb(clamp(3.2404542*X-1.5371385*Y-.4985314*Z));
+ out[i+1]=srgb(clamp(-.969266*X+1.8760108*Y+.041556*Z));
+ out[i+2]=srgb(clamp(.0556434*X-.2040259*Y+1.0572252*Z));
+}
+// Running box sum for one source row. Exclude transparent pixels from the local mean.
+async function prepare16(p){
+ const {w,h,data,kind,guide}=p,ref=guide||data,scale=guide?1:257;
+ const radius=kind===1?2:3,columns=new Float64Array(4*w),sum=new Float64Array(4);
+ const lut=table({...defaults,look:8,mix:100}),rgb=new Float64Array(3),adjusted=new Uint16Array(w*h*3);
+ function add(y,sign){
+  if(y<0||y>=h)return;
+  for(let x=0,j=y*w*4;x<4*w;x+=4,j+=4){
+   const alpha=sign*ref[j+3];
+   for(let k=0;k<3;k++)columns[x+k]+=alpha*ref[j+k];
+   columns[x+3]+=alpha;
+  }
+ }
+ for(let y=0;y<radius;y++)add(y,1);
+ for(let y=0;y<h;y++){
+  add(y-radius-1,-1);add(y+radius,1);sum.fill(0);
+  for(let x=-radius;x<w;x++){
+   const right=4*(x+radius),left=4*(x-radius-1);
+   for(let k=0;k<4;k++){
+    if(right<w*4)sum[k]+=columns[right+k];
+    if(left>=0)sum[k]-=columns[left+k];
+   }
+   if(x<0)continue;
+   const n=y*w+x,j=n*4,s=(sum[3]||1)*scale;
+   spatial16(lut,data[j]/257,data[j+1]/257,data[j+2]/257,kind,sum[0]/s,sum[1]/s,sum[2]/s,
+    ref[j]/scale,ref[j+1]/scale,ref[j+2]/scale,rgb,0);
+   for(let k=0;k<3;k++)adjusted[n*3+k]=Math.round(rgb[k]*257);
+  }
+  if(y%128===127)await tick();
+ }
+ p.guide=null;p.adjusted=adjusted;
+}
 function histogram(data){
  const bins=Array.from({length:3},()=>new Float32Array(256)),ctx=$('hist').getContext('2d');
  for(let i=0;i<data.length;i+=12)if(data[i+3])for(let j=0;j<3;j++)bins[j][data[i+j]]++;
@@ -619,7 +695,9 @@ function processPixels(image,lut,height=image.height,offset=0){
 let raf=0,output;
 function render(){
  raf=0;if(!base)return;
- output.data.set(base.data);processPixels(output,table(state));$('after').getContext('2d').putImageData(output,0,0);histogram($('frame').dataset.mode==='original'?base.data:output.data);
+ if(source.precise)output.data.set(render16(source.precise,base.width,base.height,0,base.height,renderTable()));
+ else{output.data.set(base.data);processPixels(output,table(state))}
+ $('after').getContext('2d').putImageData(output,0,0);histogram($('frame').dataset.mode==='original'?base.data:output.data);
 }
 function queue(){if(!raf)raf=requestAnimationFrame(render)}
 const sliders=[['mix','预设强度',0,100],['ev','曝光',-2,2,.05],['warm','色温',-100,100],['contrast','对比度',-100,100],['high','高光',-100,100],['low','阴影',-100,100],['haze','去雾',0,100],['sat','饱和度',-100,100]];
@@ -807,26 +885,270 @@ document.onkeydown=e=>{
  if(!mod&&(e.key==='f'||e.key==='Escape'&&document.body.classList.contains('full')))$('full').click();
  if(e.code==='Space'&&!(e.target.matches('button:focus-visible')&&e.target.matches(':focus'))){e.preventDefault();frame.classList.add('peek')}
 };
+// Narrow X1D layout reader. Refuse other sensor patterns, crops and compressed raw strips.
+function ensure(ok){if(!ok)throw Error('unsupported layout')}
+function cameraMatrix(m,neutral){
+ ensure(m.length===9&&neutral.length===3&&neutral.every(v=>v>0));
+ const S=[.412390799,.357584339,.180480788,.212639006,.715168679,.072192315,.019330819,.119194780,.950532152];
+ const M=[];
+ for(let j=0;j<9;j+=3){
+  const row=[0,1,2].map(k=>m[j]*S[k]+m[j+1]*S[k+3]+m[j+2]*S[k+6]);
+  M.push(...row.map(v=>v/(row[0]+row[1]+row[2])));
+ }
+ const [a,b,c,d,e,f,g,h,i]=M,det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
+ ensure(Number.isFinite(det)&&Math.abs(det)>1e-6);
+ return [e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d]
+  .map((v,j)=>v/det/neutral[j%3]);
+}
+async function readX(file,fff){
+ const buffer=await file.slice(0,fff?16*1024*1024:116*1024*1024).arrayBuffer();
+ const view=new DataView(buffer),le=view.getUint16(0)===0x4949;
+ const short=i=>view.getUint16(i,le),long=i=>view.getUint32(i,le);
+ ensure((le||short(0)===0x4d4d)&&short(2)===42);
+ function page(pos){
+  const n=short(pos);ensure(n>0&&n<512);
+  return tag=>{
+   for(let j=pos+2;j<pos+2+n*12;j+=12)if(short(j)===tag){
+    const t=short(j+2),len=long(j+4),size=({1:1,2:1,3:2,4:4,5:8,10:8,13:4})[t];
+    ensure(size&&len>0&&len<=128);
+    const at=len*size<=4?j+8:long(j+8);
+    return Array.from({length:len},(_,k)=>{
+     const x=at+size*k;
+     const v=size===1?view.getUint8(x):size===2?short(x):size===4?long(x):
+      (t===10?view.getInt32(x,le):long(x))/long(x+4);
+     ensure(Number.isFinite(v));return v;
+    });
+   }
+   throw Error('missing tag');
+  };
+ }
+ const p=page(long(4)),sub=p(330)[fff?1:0];ensure(sub);
+ const q=page(sub),model=String.fromCharCode(...p(272)).replace(/\0/g,'').trim();
+ ensure(/^(Hasselblad )?X1D( II 50C|M2-50c)?$/i.test(model));
+ const o=p(274)[0],pw=p(256)[0],ph=p(257)[0],qw=q(256)[0],qh=q(257)[0];
+ ensure([1,6,8].includes(o)&&pw*ph>0&&pw<=4200&&ph<=3200&&pw*ph<=13000000);
+ ensure(q(259)[0]===1&&q(273).length===1&&q(279)[0]===qw*qh*(fff?6:2));
+ if(fff){
+  ensure(q(262)[0]===2&&q(258).join()==='16,16,16'&&pw*ph<=2000000);
+  ensure((qw===pw&&qh===ph)||(o!==1&&qw===ph&&qh===pw));
+ }else{
+  ensure(le&&qw===8384&&qh===6304&&q(258)[0]===16&&q(262)[0]===32803&&q(50714)[0]===256&&q(50717)[0]===65535);
+  ensure(q(50719).join()==='50,100'&&q(50720).join()==='8272,6200');
+ }
+ const matrix=cameraMatrix(p(fff?50722:50721),p(50728));
+ const offset=q(273)[0];ensure(offset+q(279)[0]<=buffer.byteLength);
+ const thumb=new Uint8Array(buffer,p(273)[0],p(279)[0]);
+ ensure(p(273).length===1&&p(258).every(v=>v===8));
+ let ref=thumb,step=3;
+ if(p(259)[0]===7){
+  const url=URL.createObjectURL(new Blob([thumb],{type:'image/jpeg'}));
+  try{
+   const im=new Image();im.src=url;await im.decode();
+   ensure(im.naturalWidth===pw&&im.naturalHeight===ph);
+   const c=document.createElement('canvas');c.width=pw;c.height=ph;
+   const ctx=c.getContext('2d');ctx.drawImage(im,0,0);
+   ref=ctx.getImageData(0,0,pw,ph).data;step=4;c.width=1;
+  }finally{URL.revokeObjectURL(url)}
+ }else ensure(p(259)[0]===1&&p(262)[0]===2&&thumb.length===pw*ph*3);
+ const W=fff?pw:2068,H=fff?ph:1550,w=o===1?W:H,h=o===1?H:W;
+ const data=new Uint16Array(w*h*4),guide=new Uint8Array(w*h*4),den=fff?65535:65279;
+ for(let y=0;y<H;y++){
+  for(let x=0;x<W;x++){
+   const j=4*(o===1?y*W+x:o===8?(W-1-x)*H+y:x*H+H-1-y);
+   let r=0,g=0,b=0;
+   if(fff){
+    const i=offset+6*(qw===W?y*W+x:j/4);
+    r=short(i);g=short(i+2);b=short(i+4);
+   }else{
+    const start=offset+2*((100+y*4)*qw+50+x*4);
+    for(let dy=0;dy<4;dy+=2)for(let dx=0;dx<4;dx+=2){
+     const i=start+2*(dy*qw+dx);
+     r+=short(i);g+=short(i+2)+short(i+2*qw);b+=short(i+2*qw+2);
+    }
+    r=r/4-256;g=g/8-256;b=b/4-256;
+   }
+   const px=clamp((x+.5)*pw/W-.5,0,pw-1),py=clamp((y+.5)*ph/H-.5,0,ph-1);
+   const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy;
+   const a=step*(iy*pw+ix),c=a+(ix<pw-1?step:0),dy=iy<ph-1?step*pw:0;
+   for(let k=0;k<3;k++){
+    const z=3*k;
+    data[j+k]=Math.round(257*srgb(clamp((r*matrix[z]+g*matrix[z+1]+b*matrix[z+2])/den)));
+    guide[j+k]=Math.round((ref[a+k]*(1-fx)+ref[c+k]*fx)*(1-fy)+(ref[a+dy+k]*(1-fx)+ref[c+dy+k]*fx)*fy);
+   }
+   data[j+3]=65535;guide[j+3]=255;
+  }
+  if(y%256===255)await tick();
+ }
+ return {w,h,data,guide,kind:fff?2:1};
+}
+const signature16=[137,80,78,71,13,10,26,10];
+const crcTable=Uint32Array.from({length:256},(_,v)=>{
+ for(let i=0;i<8;i++)v=(v>>>1)^((v&1)?0xedb88320:0);
+ return v;
+});
+function crc16chunk(bytes){
+ let v=-1;
+ for(let i=0;i<bytes.length;i++)v=(v>>>8)^crcTable[(v^bytes[i])&255];
+ return (v^-1)>>>0;
+}
+function chunk16(type,body){
+ const chunk=new Uint8Array(body.length+12),view=new DataView(chunk.buffer);
+ view.setUint32(0,body.length);chunk.set(new TextEncoder().encode(type),4);chunk.set(body,8);
+ view.setUint32(body.length+8,crc16chunk(chunk.subarray(4,-4)));return chunk;
+}
+function paeth16(a,b,c){
+ const x=Math.abs(b-c),y=Math.abs(a-c),z=Math.abs(a+b-2*c);
+ return x<=y&&x<=z?a:y<=z?b:c;
+}
+async function read16(file){
+ if(/\.(3fr|fff)$/i.test(file.name))return readX(file,/\.fff$/i.test(file.name));
+ const head=new Uint8Array(await file.slice(0,33).arrayBuffer());
+ if(!signature16.every((v,i)=>v===head[i])||head[24]!==16)return null;
+ ensure(file.size<=128*1024*1024);
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer),parts=[];
+ const w=view.getUint32(16),h=view.getUint32(20),step=head[25]===6?8:6;
+ ensure([2,6].includes(head[25])&&!head[26]&&!head[27]&&!head[28]);
+ ensure(w&&h&&w<=16384&&h<=16384&&w*h<=(compact.matches?4000000:12000000));
+ let ended=false;
+ for(let i=8;i<bytes.length;){
+  const len=view.getUint32(i),tag=String.fromCharCode(...bytes.subarray(i+4,i+8)),end=i+8+len;
+  ensure(end+4<=bytes.length&&crc16chunk(bytes.subarray(i+4,end))===view.getUint32(end));
+  if(i===8)ensure(tag==='IHDR'&&len===13);
+  else if(tag==='IDAT')parts.push(bytes.subarray(i+8,end));
+  else if(tag==='IEND'){ended=true;break}
+  else if(tag==='gAMA')ensure(len===4&&view.getUint32(i+8)===45455);
+  else if(tag==='cHRM')ensure(len===32&&[31270,32900,64000,33000,30000,60000,15000,6000].every((v,k)=>view.getUint32(i+8+k*4)===v));
+  else ensure(!['iCCP','cICP','tRNS','acTL','eXIf'].includes(tag)&&(/^[a-z]/.test(tag)||tag==='PLTE'));
+  i=end+4;
+ }
+ ensure(ended&&parts.length);
+ const reader=new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+ const stride=w*step,row=new Uint8Array(stride),data=new Uint16Array(w*h*4);
+ let x=-1,filter=0,y=0;
+ const aboveLeft=new Uint8Array(step);
+ try{
+  for(;;){
+   const {value,done}=await reader.read();if(done)break;
+   for(let j=0;j<value.length;j++){
+    ensure(y<h);
+    if(x===-1){filter=value[j];ensure(filter<=4);x++;continue}
+    const a=x>=step?row[x-step]:0,b=row[x],c=x>=step?aboveLeft[x%step]:0;
+    aboveLeft[x%step]=b;
+    row[x++]=value[j]+(filter===0?0:filter===1?a:filter===2?b:filter===3?(a+b)>>1:paeth16(a,b,c));
+    if(x===stride){
+     for(let u=0,i=y*w*4;u<stride;u+=step,i+=4){
+      for(let k=0;k<3;k++)data[i+k]=row[u+2*k]*256+row[u+2*k+1];
+      data[i+3]=step===8?row[u+6]*256+row[u+7]:65535;
+     }
+     x=-1;y++;
+    }
+   }
+  }
+ }finally{await reader.cancel().catch(()=>{})}
+ ensure(x===-1&&y===h);
+ return {w,h,data,kind:0};
+}
+async function write16(p,lut){
+ const {w,h}=p,head=new Uint8Array(13),v=new DataView(head.buffer);
+ v.setUint32(0,w);v.setUint32(4,h);head[8]=16;head[9]=6;
+ const chunks=[new Uint8Array(signature16),chunk16('IHDR',head),chunk16('sRGB',new Uint8Array([0]))];
+ let y=0;
+ const stream=new ReadableStream({pull(controller){
+  const rows=Math.min(64,h-y),data=render16(p,w,h,y,rows,lut);
+  const bytes=new Uint8Array(rows*(w*8+1));
+  for(let j=0,i=0,k=0;i<rows;i++){
+   bytes[k++]=0;
+   for(let x=0;x<w*4;x++){
+    const v=Math.round(clamp(data[j++],0,255)*257);bytes[k++]=v>>>8;bytes[k++]=v;
+   }
+  }
+  controller.enqueue(bytes);y+=rows;
+  $('status').textContent='正在编码 16 位 · '+Math.round(100*y/h)+'%';
+  if(y===h)controller.close();
+ }});
+ const reader=stream.pipeThrough(new CompressionStream('deflate')).getReader();
+ for(;;){
+  const {done,value}=await reader.read();if(done)break;
+  chunks.push(chunk16('IDAT',value));
+ }
+ chunks.push(chunk16('IEND',new Uint8Array()));
+ return new Blob(chunks,{type:'image/png'});
+}
+// Preview and exports share one high-depth sampler. Round only when writing the destination.
+function sample16(p,w,h,y,rows,mix){
+ const out=new Float32Array(4*w*rows),{data,adjusted}=p;
+ for(let row=0,j=0;row<rows;row++){
+  const sy=((y+row+.5)*p.h/h-.5),iy=sy|0,dy=sy-iy;
+  for(let x=0;x<w;x++,j+=4){
+   const sx=(x+.5)*p.w/w-.5,ix=sx|0,dx=sx-ix,n=iy*p.w+ix;
+   if(w===p.w&&h===p.h){
+    for(let c=0;c<3;c++){
+     const v=data[4*n+c];out[j+c]=(mix?v+mix*(adjusted[3*n+c]-v):v)/257;
+    }
+    out[j+3]=data[4*n+3]/257;continue;
+   }
+   // Alpha-weighted bilinear sampling for reduced previews and resized exports.
+   let alpha=0;
+   for(let k=0;k<4;k++){
+    const q=n+((k&1)&&ix<p.w-1?1:0)+(k>=2&&iy<p.h-1?p.w:0);
+    const weight=((k&1)?dx:1-dx)*(k>=2?dy:1-dy)*data[4*q+3];
+    alpha+=weight;
+    for(let c=0;c<3;c++){
+     const v=data[4*q+c];out[j+c]+=weight*(mix?v+mix*(adjusted[3*q+c]-v):v);
+    }
+   }
+   if(alpha)for(let c=0;c<3;c++)out[j+c]/=alpha*257;
+   out[j+3]=alpha/257;
+  }
+ }
+ return out;
+}
+function render16(p,w,h,y,rows,lut){
+ const arr=sample16(p,w,h,y,rows,state.look===9?state.mix/100:0);
+ dehaze(arr,w,h,y,state.haze);
+ if(lut)for(let j=0;j<arr.length;j+=4)interpolate16(lut,arr[j],arr[j+1],arr[j+2],arr,j);
+ return arr;
+}
+function renderTable(){
+ if(state.look!==9)return table(state);
+ const {ev,warm,contrast,high,low,sat}=state;
+ return ev||warm||contrast||high||low||sat?table({...state,look:0,mix:0}):null;
+}
 async function load(item){
  if(busy)return;
  const id=++loadID,demo=typeof item==='number';
  loading=true;$('save').disabled=true;
  const url=demo?'data:image/jpeg;base64,'+pics[item]:URL.createObjectURL(item);
  try{
-  if(!demo&&!/^image\/(jpeg|webp|png|avif|heic|heif)$/i.test(item.type)&&!(/\.(jpe?g|webp|png|avif|heic|heif)$/i.test(item.name)))throw Error();
-  const im=new Image();im.src=url;await im.decode();if(id!==loadID)return;
-  const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error();
+  const precise=demo?null:await read16(item);
+  if(id!==loadID)return;
+  if(precise){
+   toast('正在计算 16 位空间色彩…');
+   await prepare16(precise);if(id!==loadID)return;
+  }
+  if(!precise&&!demo&&!/^image\/(jpeg|webp|png|avif|heic|heif)$/i.test(item.type)&&!(/\.(jpe?g|webp|png|avif|heic|heif)$/i.test(item.name)))throw Error();
+  const im=precise?{precise,width:precise.w,height:precise.h}:new Image();
+  if(!precise){im.src=url;await im.decode();if(id!==loadID)return}
+  const w=precise?precise.w:im.naturalWidth,h=precise?precise.h:im.naturalHeight;if(!w||!h)throw Error();
   const ratio=Math.min(1,(compact.matches?1440:1920)/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*ratio));c.height=Math.max(1,Math.round(h*ratio));
-  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingQuality='high';ctx.drawImage(im,0,0,c.width,c.height);
-  const next=ctx.getImageData(0,0,c.width,c.height);
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingQuality='high';
+  let next;
+  if(precise){
+   next=ctx.createImageData(c.width,c.height);
+   next.data.set(sample16(precise,c.width,c.height,0,c.height,0));ctx.putImageData(next,0,0);
+  }else{ctx.drawImage(im,0,0,c.width,c.height);next=ctx.getImageData(0,0,c.width,c.height)}
+  $('deep').disabled=$('deep').hidden=!precise;
+  $('film').querySelector('span').textContent=precise?'16 位 / 色相校正':'色相校正 / 原曲线';
+  if(!precise){if(lastCurve===9)lastCurve=8;if(lastPair===9)lastPair=8}
   $('toast').hidden=true;source=im;filename=demo?names[item]:item.name||'Photo.png';
-  $('name').textContent=filename;$('demo').hidden=!demo;$('size').textContent=w+' × '+h;
+  $('name').textContent=filename;$('demo').hidden=!demo;$('size').textContent=w+' × '+h+(precise?' · 16 bit':'');
+  if(precise)toast(['16 位平直 sRGB · 空间色彩','3FR · 4 × 4 合并显影，机内预览辅助','FFF · 16 位预览层，机内预览辅助'][precise.kind]);
   document.querySelector('.workspace').classList.toggle('portrait',h>w);
   raw.width=after.width=c.width;raw.height=after.height=c.height;
   raw.getContext('2d').drawImage(c,0,0);base=next;hazeMap=null;output=ctx.createImageData(c.width,c.height);
-  resetTouch();pending=null;state=state.look>=3&&!demo?{...defaults,look:state.look,mix:100}:{...defaults};past=[];future=[];showTool("color");sync();zoomTo(1);moveSplit(50);mode('effect');render();
- }catch(e){if(id===loadID)toast('无法读取这张照片，请尝试 JPG、PNG 或 WebP。')}
+  resetTouch();pending=null;state=precise?{...defaults,look:9,mix:100}:state.look>=3&&state.look<9&&!demo?{...defaults,look:state.look,mix:100}:{...defaults};past=[];future=[];showTool("color");sync();zoomTo(1);moveSplit(50);mode('effect');render();
+ }catch(e){if(id===loadID)toast(/\.(3fr|fff)$/i.test(item.name)?'仅读取支持的 X1D / X1D II 布局，请检查文件是否完整。':/\.png$/i.test(item.name)?'无法解码。16 位请用无 ICC、非交错的 sRGB RGB(A) PNG，限 '+(compact.matches?400:1200)+' 万像素。':'无法读取这张照片，请尝试 JPG、PNG 或 WebP。')}
  finally{if(!demo)URL.revokeObjectURL(url);if(id===loadID){loading=false;$('save').disabled=!source}}
 }
 $('open').onclick=()=>$('file').click();$('browse').onclick=()=>{$('pick').close();$('open').click()};
@@ -852,6 +1174,9 @@ $('save').onclick=()=>{
   const option=[...$('scale').options].find(o=>+o.value*max<4097&&source.width*source.height*o.value**2<=16000000);
   if(option)option.selected=true;
  }
+ $('deepPng').disabled=$('deepPng').hidden=!source.precise;
+ $('cube').disabled=$('cube').hidden=state.look===9;
+ if($('format').selectedOptions[0]?.disabled||!$('format').value)$('format').value='jpeg';
  $('format').onchange();$('export').showModal()
 };
 let generatedFile=null;
@@ -862,9 +1187,11 @@ $('export').addEventListener('close',clearShare);
 $('scale').onchange=()=>$('format').onchange();
 $('format').onchange=()=>{
  clearShare();
- const fmt=$('format').value,cube=fmt==='cube';$('resolution').hidden=cube;$('status').textContent='';
+ const fmt=$('format').value,cube=fmt==='cube';$('resolution').hidden=cube||fmt==='png16';$('status').textContent='';
  $('share').hidden=cube||!(compact.matches||navigator.maxTouchPoints)||!navigator.canShare||!navigator.share;
  $('note').textContent=cube?'仅保存预设和全局调整。去雾依赖画面内容，无法写入 .cube。要保留去雾效果，请导出 JPEG 或 PNG。':'始终导出完整调色效果，不含分屏线和原始 EXIF。输出为 8 位 sRGB。'+(fmt==='jpeg'?'透明区域将填充白色。':'');
+ if(fmt==='png16')$('note').textContent='16 位 sRGB，'+source.width+' × '+source.height+'。保留透明度，移除原始元数据。';
+ if(state.look===9)$('note').textContent+=' 空间色彩依赖邻域，无法导出为 LUT。';
  if(!cube&&compact.matches&&source.width*source.height>16000000)$('note').textContent+=+$('scale').value===1?' 原尺寸需要较多内存。':' 大图默认缩小，可自行改回原尺寸。';
 };
 function makeCube(lut){
@@ -874,15 +1201,20 @@ function makeCube(lut){
 }
 const tick=()=>new Promise(r=>setTimeout(r,0));
 async function photoBlob(fmt,lut){
+ if(fmt==='png16')return write16(source.precise,lut);
  const [w,h]=dims(+$('scale').value);
  if(w>32767||h>32767||w*h>100000000)throw Error('所选尺寸过大，请选择较小尺寸。');
  const c=document.createElement('canvas');c.width=w;c.height=h;
  try{
   const ctx=c.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingQuality='high';
-  ctx.drawImage(source,0,0,w,h);
+  if(!source.precise)ctx.drawImage(source,0,0,w,h);
   const rows=Math.max(1,Math.floor(800000/w));
   for(let y=0;y<h;y+=rows){
-   const part=ctx.getImageData(0,y,w,Math.min(rows,h-y));processPixels(part,lut,h,y);ctx.putImageData(part,0,y);
+   const count=Math.min(rows,h-y);
+   const part=source.precise?ctx.createImageData(w,count):ctx.getImageData(0,y,w,count);
+   if(source.precise)part.data.set(render16(source.precise,w,h,y,count,lut));
+   else processPixels(part,lut,h,y);
+   ctx.putImageData(part,0,y);
    $('status').textContent='正在处理 '+Math.min(100,Math.round((y+rows)/h*100))+'%';await tick();
   }
   if(fmt==='jpeg'){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='white';ctx.fillRect(0,0,w,h)}
@@ -904,8 +1236,8 @@ async function exportResult(share){
  try{
   if(!generatedFile){
   $('status').textContent='正在生成…';await tick();
-  const lut=table(state),blob=fmt==='cube'?makeCube(lut):await photoBlob(fmt,lut);
-  const name=Array.from(filename.replace(/\.[^.]*$/,'')).slice(0,50).join('')+'-NORD-'+looks[state.look]+'.'+(fmt==='jpeg'?'jpg':fmt);
+  const lut=renderTable(),blob=fmt==='cube'?makeCube(lut):await photoBlob(fmt,lut);
+  const name=Array.from(filename.replace(/\.[^.]*$/,'')).slice(0,50).join('')+'-NORD-'+looks[state.look]+'.'+(fmt==='jpeg'?'jpg':fmt==='png16'?'png':fmt);
   generatedFile=new File([blob],name,{type:blob.type});
   }
   if(!share){downloadFile(generatedFile);return}
