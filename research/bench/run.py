@@ -39,6 +39,39 @@ def score(lab, ref, mask):
     )
 
 
+SCALES = np.array([100.0, 100.0, 100.0, 100.0, 180.0])
+
+
+def percentage(raw):
+    return (np.asarray(raw) * 100 / SCALES).tolist()
+
+
+def meets_goal(pct):
+    return bool(np.all(np.asarray(pct) < 1.0))
+
+
+def minimum_l_error(src, target_l, scene, separate=False):
+    """Least possible mean absolute L* error for a deterministic RGB lookup.
+
+    Relax output constraints to arbitrary continuous L*. Each RGB key has one
+    optimum at the weighted median. Scene weights match the benchmark exactly.
+    Separate keys per scene allow even a different LUT per photograph.
+    """
+    photos, inverse, counts = np.unique(scene, return_inverse=True, return_counts=True)
+    weights = 1.0 / (len(photos) * counts[inverse.reshape(-1)])
+    keys = np.column_stack((scene, src)) if separate else src
+    key = np.unique(keys, axis=0, return_inverse=True)[1].reshape(-1)
+    order = np.lexsort((target_l, key))
+    y = target_l[order]
+    w = weights[order]
+    edges = np.r_[0, 1 + np.flatnonzero(np.diff(key[order])), len(w)]
+    total = np.add.reduceat(w, edges[:-1])
+    cumulative = np.cumsum(w)
+    mid = cumulative[edges[1:] - 1] - total / 2
+    medians = y[np.searchsorted(cumulative, mid)]
+    return float(w @ np.abs(y - np.repeat(medians, np.diff(edges))))
+
+
 def evaluate(look=8):
     payload = gzip.decompress((ROOT / "patches.csv.gz").read_bytes())
     if hashlib.sha256(payload).hexdigest() != DIGEST:
@@ -76,6 +109,8 @@ def evaluate(look=8):
                 n_hue=int(eligible[m].sum()),
                 old=before.tolist(),
                 new=after.tolist(),
+                percent=percentage(after),
+                under_one_percent=meets_goal(percentage(after)),
             )
         )
     groups = []
@@ -89,12 +124,21 @@ def evaluate(look=8):
         for key, v, cap in zip(KEYS, after, LIMITS[j]):
             if v > cap:
                 fail.append(f"group {j} {key} {v:.4f} > {cap}")
+        use = np.isin(ids, [entry["id"] for entry in group])
+        floors = [
+            minimum_l_error(src[use], t[use, 0], ids[use], separate)
+            for separate in (False, True)
+        ]
         groups.append(
             dict(
                 n=counts[0],
                 n_hue=counts[1],
                 old=before.tolist(),
                 new=after.tolist(),
+                percent=percentage(after),
+                under_one_percent=meets_goal(percentage(after)),
+                global_l_floor=floors[0],
+                per_photo_l_floor=floors[1],
                 wins=sum(r["new"][0] < r["old"][0] for r in group),
             )
         )
@@ -106,6 +150,8 @@ def evaluate(look=8):
         groups=groups,
         limits=LIMITS,
         errors=fail,
+        scales=SCALES.tolist(),
+        goal_met=all(r["under_one_percent"] for r in groups + reports) and not fail,
     )
 
 
@@ -117,6 +163,11 @@ def main():
         help="Negative control: old FFF should fail the improved limits",
     )
     ap.add_argument("--output", type=Path, help="Directory for JSON and CSV")
+    ap.add_argument(
+        "--goal",
+        action="store_true",
+        help="Additionally require all photo and group errors strictly under 1 percent",
+    )
     args = ap.parse_args()
     result = evaluate(6 if args.baseline else 8)
     for title, g in zip(["3FR / 8", "FFF / 5"], result["groups"]):
@@ -125,6 +176,12 @@ def main():
             " ".join(
                 f"{k} {u:.3f}->{v:.3f}" for k, u, v in zip(KEYS, g["old"], g["new"])
             ),
+        )
+        print(
+            "  %:",
+            " ".join(f"{u:.3f}" for u in g["percent"]),
+            "L* floors (single / per photo):",
+            f"{g['global_l_floor']:.4f} / {g['per_photo_l_floor']:.4f}",
         )
     for r in result["photos"]:
         regress = [
@@ -153,6 +210,7 @@ def main():
             wr.writerow(
                 ["photo", "patches", "hue_patches"]
                 + [p + "_" + k for p in ("old", "new") for k in KEYS]
+                + ["pct_" + k for k in KEYS]
                 + ["source"]
             )
             for r in result["photos"]:
@@ -163,12 +221,17 @@ def main():
                         r["n_hue"],
                         *r["old"],
                         *r["new"],
+                        *r["percent"],
                         r["jpeg"],
                     ]
                 )
     if result["errors"]:
         raise SystemExit("FAIL: " + ", ".join(result["errors"]))
-    print("PASS")
+    print(
+        "Regression PASS. Strict 1% goal:", "PASS" if result["goal_met"] else "NOT MET"
+    )
+    if args.goal and not result["goal_met"]:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
