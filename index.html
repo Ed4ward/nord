@@ -225,7 +225,7 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
  .sources{gap:5px}.camera span{font-size:10px}
 }
 @media(max-height:680px){#paired .camera{padding-block:4px}}
-#curveTarget{font-size:12px;padding:4px 6px;max-width:70%;color:var(--ink);border-color:var(--line)}
+#dayMode,#curveTarget{font-size:12px;padding:4px 6px;max-width:70%;color:var(--ink);border-color:var(--line)}
 </style></head>
 <body>
 <header>
@@ -250,9 +250,9 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <section id="colors"><div id="tabs"><button id="styleTab" data-icon="layers">色彩预设</button><button id="pairTab" data-icon="pair">实拍标定</button></div>
 <div class="presets"></div>
 <div id="paired" hidden>
-<div class="row"><span class="muted" id="chooseSource">选择输入照片</span><select hidden id="curveTarget" aria-label="曲线参照"><option id="deep" disabled hidden value="9">16 位 · 空间色彩</option><option value="8">X 系列 · 色相校正</option><option value="7">X2D · 机内预览</option><option value="6">X 系列 · FFF 预览</option></select><button class="reportLink" id="evidence">查看数据</button></div>
+<div class="row"><span class="muted" id="chooseSource">选择输入照片</span><select hidden id="dayMode" aria-label="日光标定模式"><option value="auto">自适应 · 日光</option><option value="protect">人像 / 近景 · 保留明度</option><option value="fixed">固定 · 原日光 LUT</option></select><select hidden id="curveTarget" aria-label="曲线参照"><option id="deep" disabled hidden value="9">16 位 · 空间色彩</option><option value="8">X 系列 · 色相校正</option><option value="7">X2D · 机内预览</option><option value="6">X 系列 · FFF 预览</option></select><button class="reportLink" id="evidence">查看数据</button></div>
 <div class="sources">
-<button class="camera" id="day"><i></i>日光照片<span>户外 JPEG · X2D II</span></button>
+<button class="camera" id="day"><i></i>相机 / 手机<span>日光 · 人像 · 近景</span></button>
 <button class="camera" id="film"><i></i>平直 sRGB<span>色相校正 / 原曲线</span></button>
 <button class="camera" id="gfx"><i></i>GFX100S II<span>富士 · 人像肤色</span></button>
 <button class="camera" id="x9"><i></i>Find X9 Ultra<span>OPPO · 日光街景</span></button>
@@ -271,7 +271,7 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <p><a href="https://www.hasselblad.com/learn/hasselblad-natural-colour-solution/" target="_blank" rel="noopener noreferrer">哈苏自然色彩解决方案（HNCS）</a>结合传感器校准、专有查找表和胶片曲线。NORD 用独立设计的曲线模拟其自然、平滑的观感，属于非官方模拟。「实拍标定」依据同场景对拍和哈苏原始文件的内嵌预览独立拟合。</p>
 <h3>从明暗到色彩</h3><p>浏览器将照片解码为 sRGB。在线性 RGB 中调整曝光和冷暖，再进入 OKLab 空间，平滑调整明度和色度。红橙色相的饱和度变化较小，接近色域边界时逐渐降低色度。肤色保护依据色相，不识别人脸。</p>
 <h3>三种自定义预设</h3><p>自然色彩保留中性灰，柔化高光，轻微调整蓝绿。柔和人像提亮中间调、减弱反差。北欧风光加深蓝色，给暗部加入冷调。强度只控制预设，基础调整独立生效。</p>
-<h3>实拍标定</h3><p>日光拍的普通 JPEG 试「日光照片」。GFX100S II 人像和 Find X9 Ultra 街景有专门方案。「平直 sRGB」默认用「X 系列 · 色相校正」，以输入色相为基准，分区调整明度、色相和彩度。下拉菜单可切回机内或 FFF 预览曲线。这三项适合只经过矩阵转换和 sRGB 编码、尚未加入成像曲线的照片。普通 JPEG 用它容易过亮。强度 100% 对应拟合结果。</p>
+<h3>实拍标定</h3><p>相机或手机拍摄的日光 JPEG 请选「相机 / 手机」。默认按输入图像的亮部占比和反差，分别调节明度、彩度和色相。无需机内预览。人像或静物近景建议从下拉菜单选「保留明度」，只微调彩度和色相。也可切回原固定 LUT。GFX100S II 人像和 Find X9 Ultra 街景有专门方案。「平直 sRGB」默认用「X 系列 · 色相校正」，以输入色相为基准，分区调整明度、色相和彩度。下拉菜单可切回机内或 FFF 预览曲线。这三项适合只经过矩阵转换和 sRGB 编码、尚未加入成像曲线的照片。普通 JPEG 用它容易过亮。强度 100% 对应拟合结果。</p>
 <button class="reportLink" id="more">查看样本、方法和验证数据 ↗</button>
 <h3>16 位 · 空间色彩</h3><p>导入平直 sRGB 的 16 位 RGB / RGBA PNG（非交错、无 ICC 和 EXIF，手机限 400 万、桌面限 1200 万像素）。自动启用邻域校正。已调色的 PNG 可切换到「色彩预设」。预览显示为 8 位，导出选 PNG · 16 位保留精度。</p>
 <p>实验性支持 X1D / X1D II 50C 的部分文件。3FR 采用 4 × 4 像素合并，输出约 320 万像素。FFF 读取 16 位 RGB 预览层。两者都利用内嵌预览辅助，导出尺寸以解码结果为准。空间模式先做标定，再做去雾和基础调整。</p>
@@ -292,7 +292,16 @@ header{height:64px}main{height:calc(100dvh - 64px)}:root{--vhgap:1.9vh}#adjust{g
 <tr><td>等明度 ΔE₀₀</td><td>3.54%</td><td>4.42%</td></tr>
 <tr><td>综合 ΔE₀₀</td><td>5.39%</td><td>7.20%</td></tr></tbody></table>
 <p>固定比较 64,563 个区域，其中 12,827 个用于色相。与原 FFF 曲线相比，12 张综合改善，B0000994 略差。不同位置的相同 RGB 可能对应不同的参照色，单张全局 LUT 无法区分。选参参考过这批照片，结果用于版本回归。<a href="https://github.com/Ed4ward/nord/tree/main/research/bench" target="_blank" rel="noreferrer">查看评测方法</a></p>
-<h3>日光照片 · 已调色的 JPEG</h3>
+<h3>相机 / 手机 · 自适应日光</h3>
+<p>用 9 对跨设备照片、883 个区域比较固定和自适应日光方案。每轮留出整组场景，在其余组内选参、拟合。两种方案均使用 100% 强度。输入只需一张已显影照片。目标是同场景哈苏成片，尚未达到每项误差低于 1%。</p>
+<table><thead><tr><th>归一化误差</th><th>原日光</th><th>自适应</th></tr></thead><tbody>
+<tr><td>色相角</td><td>4.39%</td><td>3.87%</td></tr>
+<tr><td>彩度 C*</td><td>4.13%</td><td>3.78%</td></tr>
+<tr><td>明度 L*</td><td>5.84%</td><td>5.18%</td></tr>
+<tr><td>等明度 ΔE₀₀</td><td>3.78%</td><td>3.34%</td></tr>
+<tr><td>综合 ΔE₀₀</td><td>6.83%</td><td>6.00%</td></tr></tbody></table>
+<p>6 组中 5 组综合色差下降，斑马线一组从 5.54% 增至 5.79%。另外 10 对人像和 1 对手机近景建议用「保留明度」。这些照片参与过开发评估，其他品牌和夜景的效果仍待验证。<a href="https://ed4ward.github.io/nord/research/bench/results/daylight.html" target="_blank" rel="noreferrer">逐图、跨设备和实际导出结果 ↗</a></p>
+<h3>原日光 LUT · 已调色的 JPEG</h3>
 <p>目标是 X2D II 的公开成片。取自下方两位作者的 5 对富士风光与 4 对手机街景，共 883 个对应区域。按场景分为 6 组，先对每张照片取平均，再对组内照片和各组分别等权平均。</p>
 <table><thead><tr><th>留出组</th><th>输入</th><th>旧版</th><th>日光</th></tr></thead><tbody>
 <tr><td>富士 14–16</td><td>8.25</td><td>9.05</td><td>8.71</td></tr>
@@ -351,7 +360,7 @@ const daylight=[[-0.019813411, 0.000679146, -0.001648385], [-0.007110939, -0.001
 const filmResponse=[[0.0, 0.0300521, 0.0616389, 0.0961895, 0.1421669, 0.1913494, 0.2397801, 0.292179, 0.3493598, 0.4136941, 0.4779401, 0.5379406, 0.5930465, 0.6496723, 0.6975024, 0.7386294, 0.7736657, 0.8032372, 0.8282153, 0.8494766, 0.8612012, 0.880907, 0.9007793, 0.9191856, 0.9354598, 0.9488061, 0.9567211, 0.9626587, 0.9703219, 0.9780408, 0.985475, 0.9927658, 1.0], [[-0.0163898, -0.0575103], [-0.0463261, 0.116652], [-0.0069261, 0.0139713], [0.0062041, -0.0133722]]];
 const cameraResponse=[[0.0, 0.0192185, 0.0403001, 0.0648941, 0.0938754, 0.1273119, 0.1646596, 0.2051785, 0.2481283, 0.2928959, 0.3388923, 0.385645, 0.4328052, 0.4801095, 0.5272447, 0.5737356, 0.6190323, 0.6624419, 0.7032104, 0.74071, 0.7744514, 0.8042986, 0.8304007, 0.8531862, 0.8733002, 0.8915131, 0.9084277, 0.9244824, 0.939992, 0.9551747, 0.9701821, 0.9851066, 1.0], [[-0.003434254, 0.004838449, -0.002465344], [0.006670943, 0.006482194, -0.001252158], [-0.007174798, -0.009216026, 0.001418093], [-0.018723169, 0.00062393, -0.010097986], [0.000174631, 0.000491055, -0.000319212], [-0.001727099, -0.002107779, -0.000204649]]];
 const initialMix=i=>i>=3?100:85;
-const defaults={look:0,mix:85,ev:0,warm:0,contrast:0,high:0,low:0,haze:0,sat:0};
+const defaults={look:0,mix:85,adapt:true,protect:false,ev:0,warm:0,contrast:0,high:0,low:0,haze:0,sat:0};
 let state={...defaults},past=[],future=[],pending=null,source=null,base=null,filename='',busy=false,loadID=0,loading=false,timer;
 function toast(msg){clearTimeout(timer);$('toast').textContent=msg;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3500)}
 const clamp=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v));
@@ -419,6 +428,58 @@ function anchorHue(input,r,g,b,k){
  }
  return scale===1?best:best.map(v=>v*scale);
 }
+// No EXIF, scene names or reference images. Ignore transparent padding.
+function measureScene(rgba){
+ let n=0,sum=0,dark=0,bright=0,sq=0;
+ for(let j=0;j<rgba.length;j+=4){
+  const alpha=rgba[j+3],y=(.2126*rgba[j]+.7152*rgba[j+1]+.0722*rgba[j+2])/255;
+  n+=alpha;sum+=y*alpha;sq+=y*y*alpha;
+  dark+=alpha*(1-smooth((y-.04)/.26));bright+=alpha*smooth((y-.55)/.33);
+ }
+ if(!n)return [.45,.2,.2,.2];
+ const mean=sum/n;
+ return [mean,dark/n,bright/n,Math.sqrt(Math.max(0,sq/n-mean*mean))];
+}
+function readScene(image){
+ const c=document.createElement('canvas');c.width=c.height=256;
+ const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
+ ctx.drawImage(image,0,0,256,256);
+ return measureScene(ctx.getImageData(0,0,256,256).data);
+}
+// Estimate changes in CIE L*, C* and circular hue from the input alone.
+// Coefficients come from research/bench/daylight.py. The last term uses whole-frame statistics.
+const dayModel=[[-7.186590603, -4.045385501], [-1.698585724, 1.377716011, -2.128302959, 0.638635871, -1.376981703, -0.787556113], [-0.025672447, 0.01939342]];
+function adaptiveDay(r,g,b,scene,k,model,protect){
+ const [fy,a,d]=labVector(r,g,b),L=clamp((116*fy-16)/100),mid=4*L*(1-L);
+ const C=Math.hypot(a,d),u=C>1e-4?a/C:0,v=C>1e-4?d/C:0,c=Math.min(C/30,1.5);
+ const [light,chroma,hue]=model;
+ const highlights=clamp((scene[2]-.12)/.12,-1,1);
+ const spread=clamp((scene[3]-.2)/.08,-1,1);
+ // Fade outside the daylight training range, especially on low-key scenes.
+ const strength=k*smooth(scene[0]/.32)*(1-smooth((scene[0]-.64)/.26));
+ const contrast=smooth((scene[3]-.13)/.06);
+ const soft=(1-contrast)*(1-smooth((scene[2]-.04)/.10));
+ const lightK=protect?0:strength*(1-smooth((scene[2]-.20)/.12));
+ const Y=clamp(L+lightK*(1-.5*soft)*mid*(light[0]+highlights*light[1])/100);
+ const fade=strength*smooth(C/10)*smooth(mid/.32);
+ const delta=chroma[0]+(2*L-1)*chroma[1]+c*(chroma[2]+u*chroma[3]+v*chroma[4])+spread*chroma[5];
+ const target=Math.max(0,C+fade*(protect?.45:1)*(.5+.5*contrast)*clamp(delta,-Math.min(10,C*.4),10));
+ const angle=fade*clamp(hue[0]+hue[1]*u,-.12,.12);
+ const ca=Math.cos(angle),sa=Math.sin(angle);
+ const f=(100*Y+16)/116,dy=labInv(f),du=(u*ca-v*sa)/500,dv=(v*ca+u*sa)/200;
+ let low=0,high=target,q=target,result=[dy,dy,dy];
+ for(let j=0;j<10;j++){
+  const X=.95047*labInv(f+q*du),Z=1.08883*labInv(f-q*dv);
+  const R=3.2404542*X-1.5371385*dy-.4985314*Z;
+  const G=-.969266*X+1.8760108*dy+.041556*Z;
+  const B=.0556434*X-.2040259*dy+1.0572252*Z;
+  if(Math.min(R,G,B)>=-1e-6&&Math.max(R,G,B)<=1.000001){
+   result=[clamp(R),clamp(G),clamp(B)];if(!j)break;low=q;
+  }else high=q;
+  q=(low+high)/2;
+ }
+ return result;
+}
 function table(p){
  const lut=new Float32Array(N**3*3),k=p.mix/100,portrait=p.look===1,land=p.look===2;
  const pow=2**p.ev,t=p.warm/100,rr=pow*2**(.36*t),bb=pow*2**(-.48*t);
@@ -426,7 +487,9 @@ function table(p){
  const channels=Array.from({length:N},(_,i)=>lin(i/32));
  let index=0;
  for(const B of channels)for(const G of channels)for(const R of channels){
-  let r=R*rr,g=G*pow,b=B*bb;
+  let r=R,g=G,b=B;
+  if(p.look===5&&p.scene&&k)[r,g,b]=adaptiveDay(r,g,b,p.scene,k,p.dayModel||dayModel,p.protect);
+  r*=rr;g*=pow;b*=bb;
   if(response&&k){
    const input=p.look===8?labVector(r,g,b):null;
    r=measuredChannel(r,response[0],k);
@@ -449,7 +512,7 @@ function table(p){
   let U,V;
   if(p.look>=3){
    const coef=p.look===5?daylight:profile[p.look-3];
-   if(p.look===8){
+   if(p.look===8||(p.look===5&&p.scene)){
     U=A;V=D;
    }else if(p.look===7){
     // X2D Bayer to embedded JPEG. Taper chromatic terms near white, black and saturated colours.
@@ -696,7 +759,7 @@ let raf=0,output;
 function render(){
  raf=0;if(!base)return;
  if(source.precise)output.data.set(render16(source.precise,base.width,base.height,0,base.height,renderTable()));
- else{output.data.set(base.data);processPixels(output,table(state))}
+ else{output.data.set(base.data);processPixels(output,renderTable())}
  $('after').getContext('2d').putImageData(output,0,0);histogram($('frame').dataset.mode==='original'?base.data:output.data);
 }
 function queue(){if(!raf)raf=requestAnimationFrame(render)}
@@ -725,7 +788,9 @@ function sync(){
  if(state.look>=6)lastCurve=state.look;
  $('curveTarget').hidden=state.look<6;
  $('curveTarget').value=String(lastCurve);
- $('chooseSource').hidden=state.look>=6;
+ $('chooseSource').hidden=state.look>=5;
+ $('dayMode').hidden=state.look!==5;
+ $('dayMode').value=state.adapt?(state.protect?'protect':'auto'):'fixed';
  sourceButtons.forEach((id,i)=>$(id).setAttribute('aria-pressed',id==='film'?state.look>=6:state.look===i+3));
  $('mix').querySelector('span').textContent=paired?'标定强度':'预设强度';
  $('v-mix').setAttribute('aria-label',paired?'标定强度':'预设强度');
@@ -766,6 +831,7 @@ function selectLook(i){
 $('styleTab').onclick=()=>selectLook(lastStyle);$('pairTab').onclick=()=>selectLook(lastPair);
 const sourceButtons=['gfx','x9','day','film'];
 sourceButtons.forEach((id,i)=>$(id).onclick=()=>selectLook(id==='film'?lastCurve:i+3));
+$('dayMode').onchange=e=>change({adapt:e.target.value!=='fixed',protect:e.target.value==='protect'});
 $('curveTarget').onchange=e=>selectLook(Number(e.target.value));
 $('more').onclick=$('evidence').onclick=()=>{$('report').showModal();$('report').scrollTop=0};
 function metrics(rows,avg,street){
@@ -1110,6 +1176,7 @@ function render16(p,w,h,y,rows,lut){
  return arr;
 }
 function renderTable(){
+ if(state.look===5&&state.adapt)return table({...state,scene:source.dayScene});
  if(state.look!==9)return table(state);
  const {ev,warm,contrast,high,low,sat}=state;
  return ev||warm||contrast||high||low||sat?table({...state,look:0,mix:0}):null;
@@ -1138,6 +1205,7 @@ async function load(item){
    next=ctx.createImageData(c.width,c.height);
    next.data.set(sample16(precise,c.width,c.height,0,c.height,0));ctx.putImageData(next,0,0);
   }else{ctx.drawImage(im,0,0,c.width,c.height);next=ctx.getImageData(0,0,c.width,c.height)}
+  im.dayScene=readScene(precise?c:im);
   $('deep').disabled=$('deep').hidden=!precise;
   $('film').querySelector('span').textContent=precise?'16 位 / 色相校正':'色相校正 / 原曲线';
   if(!precise){if(lastCurve===9)lastCurve=8;if(lastPair===9)lastPair=8}
@@ -1147,7 +1215,7 @@ async function load(item){
   document.querySelector('.workspace').classList.toggle('portrait',h>w);
   raw.width=after.width=c.width;raw.height=after.height=c.height;
   raw.getContext('2d').drawImage(c,0,0);base=next;hazeMap=null;output=ctx.createImageData(c.width,c.height);
-  resetTouch();pending=null;state=precise?{...defaults,look:9,mix:100}:state.look>=3&&state.look<9&&!demo?{...defaults,look:state.look,mix:100}:{...defaults};past=[];future=[];showTool("color");sync();zoomTo(1);moveSplit(50);mode('effect');render();
+  resetTouch();pending=null;state=precise?{...defaults,look:9,mix:100}:state.look>=3&&state.look<9&&!demo?{...defaults,look:state.look,mix:100,adapt:state.adapt,protect:state.protect}:{...defaults};past=[];future=[];showTool("color");sync();zoomTo(1);moveSplit(50);mode('effect');render();
  }catch(e){if(id===loadID)toast(/\.(3fr|fff)$/i.test(item.name)?'仅读取支持的 X1D / X1D II 布局，请检查文件是否完整。':/\.png$/i.test(item.name)?'无法解码。16 位请用无 ICC、非交错的 sRGB RGB(A) PNG，限 '+(compact.matches?400:1200)+' 万像素。':'无法读取这张照片，请尝试 JPG、PNG 或 WebP。')}
  finally{if(!demo)URL.revokeObjectURL(url);if(id===loadID){loading=false;$('save').disabled=!source}}
 }
@@ -1190,6 +1258,7 @@ $('format').onchange=()=>{
  const fmt=$('format').value,cube=fmt==='cube';$('resolution').hidden=cube||fmt==='png16';$('status').textContent='';
  $('share').hidden=cube||!(compact.matches||navigator.maxTouchPoints)||!navigator.canShare||!navigator.share;
  $('note').textContent=cube?'仅保存预设和全局调整。去雾依赖画面内容，无法写入 .cube。要保留去雾效果，请导出 JPEG 或 PNG。':'始终导出完整调色效果，不含分屏线和原始 EXIF。输出为 8 位 sRGB。'+(fmt==='jpeg'?'透明区域将填充白色。':'');
+ if(cube&&state.look===5&&state.adapt)$('note').textContent='按当前照片生成固定 LUT。换照片请重新生成。去雾不会写入 LUT。';
  if(fmt==='png16')$('note').textContent='16 位 sRGB，'+source.width+' × '+source.height+'。保留透明度，移除原始元数据。';
  if(state.look===9)$('note').textContent+=' 空间色彩依赖邻域，无法导出为 LUT。';
  if(!cube&&compact.matches&&source.width*source.height>16000000)$('note').textContent+=+$('scale').value===1?' 原尺寸需要较多内存。':' 大图默认缩小，可自行改回原尺寸。';
@@ -1237,7 +1306,7 @@ async function exportResult(share){
   if(!generatedFile){
   $('status').textContent='正在生成…';await tick();
   const lut=renderTable(),blob=fmt==='cube'?makeCube(lut):await photoBlob(fmt,lut);
-  const name=Array.from(filename.replace(/\.[^.]*$/,'')).slice(0,50).join('')+'-NORD-'+looks[state.look]+'.'+(fmt==='jpeg'?'jpg':fmt==='png16'?'png':fmt);
+  const name=Array.from(filename.replace(/\.[^.]*$/,'')).slice(0,50).join('')+'-NORD-'+(state.look===5&&state.adapt?(state.protect?'保留明度':'自适应日光'):looks[state.look])+'.'+(fmt==='jpeg'?'jpg':fmt==='png16'?'png':fmt);
   generatedFile=new File([blob],name,{type:blob.type});
   }
   if(!share){downloadFile(generatedFile);return}

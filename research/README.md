@@ -2,7 +2,7 @@
 
 [16 位空间色彩与导出实测](bench/README.md) · [逐图报告](https://ed4ward.github.io/nord/research/bench/results/precision.html)
 
-[打开 NORD](https://ed4ward.github.io/nord/) 后选「实拍标定」。普通室外照片先试「日光照片」，再拖动强度比较。只有在输入是矩阵转换后、按 sRGB 编码、尚未加入成像曲线的图像时，才建议选「平直 sRGB」。浏览器不会直接解码 3FR 或 FFF。
+[打开 NORD](https://ed4ward.github.io/nord/) 后选「实拍标定」。普通室外照片先试「相机 / 手机 → 自适应 · 日光」，人像和近景可选「保留明度」，再拖动强度比较。只有在输入是矩阵转换后、按 sRGB 编码、尚未加入成像曲线的图像时，才建议选「平直 sRGB」。部分 X1D 系列 3FR、FFF 可按上面的 16 位路径导入。
 
 ## 测量结果
 
@@ -20,6 +20,8 @@
 [哈苏对 HNCS 的说明](https://www.hasselblad.com/learn/hasselblad-natural-colour-solution/)涉及传感器校准、白平衡、查找表和胶片曲线。NORD 从可观测的输入输出独立估计映射。照片没有记录完整的场景光谱、局部处理和传感器校准数据。这些结果不能证明还原了专有算法，也不能等同于 Phocus 全分辨率导出。网页和 .cube 使用相同的 33³ sRGB 三线性插值。空间去雾仅对照片生效。
 
 ## 普通照片的跨设备检验
+
+[无机内预览的自动重拟合和新评测](bench/README.md) · [逐图报告](https://ed4ward.github.io/nord/research/bench/results/daylight.html)。以下记录是原固定日光方案。
 
 源图来自 gregt 的 [富士与哈苏对拍](https://www.mobile01.com/topicdetail.php?f=547&t=7239081)和[相册](https://www.flickr.com/photos/greg_tsai/albums/72177720332713949)，以及 James Artaius 的 [OPPO 与哈苏对拍](https://www.digitalcameraworld.com/cameras/mirrorless-cameras/can-a-200mp-phone-outshoot-a-100mp-camera)。两个来源的白平衡、曝光、显影处理和场景都不同。富士 14–16 和 17–18 各为一组，手机 21–24 各为一组。使用手选区域与 SIFT 匹配、RANSAC 筛选后的邻域中值。共 9 对、883 个对应区域，见同目录 day.csv。先在照片内平均，再在组内和各组间等权平均。
 

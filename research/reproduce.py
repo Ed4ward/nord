@@ -1,5 +1,6 @@
 """Refit NORD models, then evaluate the real JS lookup tables. Run from research/."""
 
+from pathlib import Path
 import json
 import subprocess
 import sys
@@ -65,6 +66,7 @@ def de(v, b, only=False):
 def lut(look, model=None):
     p = subprocess.run(
         ["node", "table.cjs"],
+        cwd=Path(__file__).resolve().parent,
         input=json.dumps([look, model]).encode(),
         stdout=subprocess.PIPE,
         check=True,
@@ -94,9 +96,9 @@ def verify(look, model):
     print("Profile", look, "matches the shipping LUT")
 
 
-def daylight():
+def daylight_data():
     groups = [[14, 15, 16], [17, 18], [21], [22], [23], [24]]
-    s = np.loadtxt("day.csv", delimiter=",", skiprows=1)
+    s = np.loadtxt(Path(__file__).with_name("day.csv"), delimiter=",", skiprows=1)
     pair = s[:, 0]
     x = s[:, 1:4] / 255
     y = s[:, 4:] / 255
@@ -137,6 +139,11 @@ def daylight():
             res.append(c)
         return np.array(res).T
 
+    return groups, pair, x, y, w, fit
+
+
+def daylight():
+    groups, pair, x, y, w, fit = daylight_data()
     out = np.empty_like(x)
     for g in groups:
         test = np.isin(pair, g)
